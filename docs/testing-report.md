@@ -1,4 +1,4 @@
-# Pixlet Testing & Verification Report
+# Raybeans Testing & Verification Report
 
 ## Executed Checks
 
@@ -19,4 +19,4 @@
 ## Not Executed in This Environment
 
 - **Live browser QA on mobile & 1366×768 desktop**: Playwright/headless Chromium is not installed in this build container. Please manually test dropping/selecting real files from the Home upload box into Photo Resizer, Signature Cleaner, Image to PDF, and PDF Compressor, plus checking spacing on a `1366×768` laptop at 100% zoom and a mobile screen.
-- **HEIC conversion**: Browsers without native HEIC decoders cannot decode HEIC locally; Pixlet detects HEIC/HEIF headers and instructs users to export as JPG/PNG on their device instead.
+- **HEIC conversion**: Browsers without native HEIC decoders cannot decode HEIC locally; Raybeans detects HEIC/HEIF headers and instructs users to export as JPG/PNG on their device instead.

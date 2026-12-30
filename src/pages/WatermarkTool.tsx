@@ -36,7 +36,7 @@ export function WatermarkTool() {
   const [error, setError] = useState<string | null>(null);
 
   const [mode, setMode] = useState<'text' | 'logo'>('text');
-  const [text, setText] = useState('© Pixlet');
+  const [text, setText] = useState('© Raybeans');
   const [logoEl, setLogoEl] = useState<HTMLImageElement | null>(null);
   const [color, setColor] = useState('#ffffff');
   const [opacity, setOpacity] = useState(0.75);
@@ -159,7 +159,7 @@ export function WatermarkTool() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px] items-start">
               <div className="transparency-grid min-w-0 flex min-h-[260px] max-h-[420px] items-center justify-center rounded-xl border border-[var(--color-border)] p-2 overflow-hidden">
                 <canvas

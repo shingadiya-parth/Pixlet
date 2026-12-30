@@ -11,7 +11,7 @@ describe('fileValidation', () => {
 
   it('sanitizes unsafe filenames', () => {
     expect(sanitizeFilename('../../my weird photo!!.jpg')).toBe('my-weird-photo');
-    expect(sanitizeFilename('...')).toBe('pixlet-output');
+    expect(sanitizeFilename('...')).toBe('raybeans-output');
   });
 
   it('extracts lowercase extensions', () => {

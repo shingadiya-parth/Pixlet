@@ -89,7 +89,7 @@ export function LogoFinder() {
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
         {/* Left: Searchable Library */}
-        <div className="pixlet-card min-w-0 w-full p-3.5 sm:p-4 space-y-4 overflow-hidden">
+        <div className="raybeans-card min-w-0 w-full p-3.5 sm:p-4 space-y-4 overflow-hidden">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1">
               <IconSearch
@@ -189,7 +189,7 @@ export function LogoFinder() {
         </div>
 
         {/* Right: Live Customizer & Export */}
-        <div className="pixlet-card min-w-0 w-full p-3.5 sm:p-4 space-y-4 overflow-hidden lg:sticky lg:top-20">
+        <div className="raybeans-card min-w-0 w-full p-3.5 sm:p-4 space-y-4 overflow-hidden lg:sticky lg:top-20">
           <div className="flex items-center justify-between gap-2">
             <h2 className="truncate text-sm font-bold text-[var(--color-text)]">{selected.name}</h2>
             <span className="shrink-0 text-[11px] font-medium text-[var(--color-text-secondary)] capitalize">
@@ -340,7 +340,7 @@ export function LogoFinder() {
               <button
                 type="button"
                 onClick={() => handleDownload('svg')}
-                className="pixlet-btn-primary w-full !min-w-0 !h-10 !px-2.5 !text-xs"
+                className="raybeans-btn-primary w-full !min-w-0 !h-10 !px-2.5 !text-xs"
               >
                 <IconDownload size={15} stroke={1.75} className="shrink-0" />
                 <span className="truncate">Download SVG</span>
@@ -348,7 +348,7 @@ export function LogoFinder() {
               <button
                 type="button"
                 onClick={() => handleDownload('png')}
-                className="pixlet-btn-secondary w-full !min-w-0 !h-10 !px-2.5 !text-xs"
+                className="raybeans-btn-secondary w-full !min-w-0 !h-10 !px-2.5 !text-xs"
               >
                 <IconDownload size={15} stroke={1.75} className="shrink-0" />
                 <span className="truncate">Download PNG</span>

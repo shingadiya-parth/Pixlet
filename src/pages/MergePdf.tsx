@@ -140,7 +140,7 @@ export function MergePdf() {
       ) : (
         <div className="space-y-4">
           {/* Compact Top Workspace */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-4 items-stretch">
               <div className="flex min-w-0 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg)] p-2 gap-1.5 min-h-[124px]">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3]">
@@ -216,7 +216,7 @@ export function MergePdf() {
           </div>
 
           {/* File order queue */}
-          <div className="pixlet-card p-4 space-y-3">
+          <div className="raybeans-card p-4 space-y-3">
             <h2 className="text-sm font-semibold text-[var(--color-text)]">
               Document order ({items.length})
             </h2>

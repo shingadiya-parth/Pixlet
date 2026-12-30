@@ -106,7 +106,7 @@ export function Footer() {
         </div>
 
         <p className="mt-8 border-t border-slate-800 pt-4 text-xs text-slate-400">
-          © {currentYear} {siteConfig.name} · Files stay on your device.
+          © {currentYear} {siteConfig.name}. All rights reserved. · Files stay on your device.
         </p>
       </div>
     </footer>

@@ -226,7 +226,7 @@ export function SmartConverter() {
           />
 
           {/* Legacy formats tucked cleanly inside Advanced Formats dropdown */}
-          <div className="pixlet-card px-4 py-3">
+          <div className="raybeans-card px-4 py-3">
             <button
               type="button"
               onClick={() => setAdvancedOpen((o) => !o)}
@@ -261,7 +261,7 @@ export function SmartConverter() {
       ) : (
         <div className="space-y-4">
           {/* Step 2: Essential Settings Panel */}
-          <div className="pixlet-card p-4 sm:p-5">
+          <div className="raybeans-card p-4 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
               <div>
                 <label
@@ -353,7 +353,7 @@ export function SmartConverter() {
           </div>
 
           {/* Step 3 & 4: Side-by-side Preview + High-Visibility Result */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-[200px_minmax(0,1fr)] items-stretch">
               <div className="transparency-grid flex min-w-0 min-h-[160px] max-h-[240px] items-center justify-center rounded-xl border border-[var(--color-border)] p-2 overflow-hidden">
                 <canvas

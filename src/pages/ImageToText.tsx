@@ -117,7 +117,7 @@ export function ImageToText() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-4">
+          <div className="raybeans-card p-4">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)] items-start">
               <div className="min-w-0 space-y-3">
                 {previewUrl && (
@@ -152,7 +152,7 @@ export function ImageToText() {
                   type="button"
                   onClick={handleRunOcr}
                   disabled={running}
-                  className="pixlet-btn-primary w-full !h-10"
+                  className="raybeans-btn-primary w-full !h-10"
                 >
                   {running ? 'Reading Text…' : text ? 'Re-scan Image' : 'Extract Text'}
                 </button>
@@ -166,7 +166,7 @@ export function ImageToText() {
                     setConfidence(null);
                     setError(null);
                   }}
-                  className="pixlet-btn-secondary w-full !h-9 text-xs"
+                  className="raybeans-btn-secondary w-full !h-9 text-xs"
                 >
                   <IconRefresh size={14} stroke={1.75} />
                   Process Another File

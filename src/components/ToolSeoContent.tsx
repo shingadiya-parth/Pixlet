@@ -46,7 +46,7 @@ export function ToolSeoContent({ pathname }: ToolSeoContentProps) {
       {/* How to use + Helpful tips */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         {meta.steps && meta.steps.length > 0 && (
-          <section className="pixlet-card p-5 md:col-span-7">
+          <section className="raybeans-card p-5 md:col-span-7">
             <h2 className="text-[15px] font-bold text-[var(--color-text)] mb-3.5">
               How to use {meta.breadcrumbLabel}
             </h2>
@@ -64,7 +64,7 @@ export function ToolSeoContent({ pathname }: ToolSeoContentProps) {
         )}
 
         {meta.tips && meta.tips.length > 0 && (
-          <section className="pixlet-card p-5 md:col-span-5">
+          <section className="raybeans-card p-5 md:col-span-5">
             <h2 className="flex items-center gap-1.5 text-[15px] font-bold text-[var(--color-text)] mb-3.5">
               <IconBulb size={16} stroke={1.75} className="text-[#F59E0B]" aria-hidden="true" />
               Helpful tips
@@ -107,7 +107,7 @@ export function ToolSeoContent({ pathname }: ToolSeoContentProps) {
               <Link
                 key={to}
                 to={to}
-                className="pixlet-card group flex flex-col gap-1.5 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)]"
+                className="raybeans-card group flex flex-col gap-1.5 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)]"
               >
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${iconBg} ${iconColor}`}>
@@ -132,7 +132,7 @@ export function ToolSeoContent({ pathname }: ToolSeoContentProps) {
           <h2 className="text-[15px] font-bold text-[var(--color-text)] mb-2.5">
             Frequently asked questions
           </h2>
-          <div className="pixlet-card divide-y divide-[var(--color-border)] px-4">
+          <div className="raybeans-card divide-y divide-[var(--color-border)] px-4">
             {meta.faqs.map((item, idx) => {
               const isOpen = openFaq === idx;
               const panelId = `tool-faq-${idx}`;

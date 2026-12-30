@@ -366,7 +366,7 @@ export function PhotoResizer() {
       ) : (
         <div className="space-y-4">
           {/* Compact Left Preview + Right Result/Download Card (fits on first screen!) */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-4 lg:grid-cols-[210px_minmax(0,1fr)] items-stretch">
               {/* Left: Compact draggable preview */}
               <div className="flex min-w-0 flex-col gap-2">
@@ -470,7 +470,7 @@ export function PhotoResizer() {
           </PreviewModal>
 
           {/* Compact Settings Card below */}
-          <div className="pixlet-card p-4 sm:p-5 space-y-4">
+          <div className="raybeans-card p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[var(--color-text)]">Size Settings</h2>
               <div className="flex items-center gap-2">
@@ -606,7 +606,7 @@ export function PhotoResizer() {
                   <button
                     type="button"
                     onClick={() => setRotation((r) => (r - 90 + 360) % 360)}
-                    className="pixlet-btn-secondary px-2.5 py-2 text-xs"
+                    className="raybeans-btn-secondary px-2.5 py-2 text-xs"
                     aria-label="Rotate 90 degrees counter-clockwise"
                   >
                     <IconRotate size={16} stroke={1.75} aria-hidden="true" />
@@ -615,7 +615,7 @@ export function PhotoResizer() {
                   <button
                     type="button"
                     onClick={() => setRotation((r) => (r + 90) % 360)}
-                    className="pixlet-btn-secondary px-2.5 py-2 text-xs"
+                    className="raybeans-btn-secondary px-2.5 py-2 text-xs"
                     aria-label="Rotate 90 degrees clockwise"
                   >
                     <IconRotateClockwise size={16} stroke={1.75} aria-hidden="true" />

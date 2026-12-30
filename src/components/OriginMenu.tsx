@@ -73,7 +73,7 @@ export function OriginMenu({
         aria-controls={menuId}
         aria-label={ariaLabel}
         onClick={handleToggle}
-        className="pixlet-btn-secondary h-9 px-3 text-[13px]"
+        className="raybeans-btn-secondary h-9 px-3 text-[13px]"
       >
         <span>{buttonLabel}</span>
         <IconChevronDown

@@ -1,6 +1,6 @@
-# Deploying Pixlet to Cloudflare Pages
+# Deploying Raybeans to Cloudflare Pages
 
-Pixlet builds to a static `dist/` directory containing prerendered HTML for every public route, bundled JavaScript/CSS assets, a local `pdf.js` worker, `_headers`, `_redirects`, `robots.txt`, and `sitemap.xml`.
+Raybeans builds to a static `dist/` directory containing prerendered HTML for every public route, bundled JavaScript/CSS assets, a local `pdf.js` worker, `_headers`, `_redirects`, `robots.txt`, and `sitemap.xml`.
 
 ## Build Settings
 
@@ -13,7 +13,7 @@ Pixlet builds to a static `dist/` directory containing prerendered HTML for ever
 
 ## Environment Variables
 
-No secret environment variables or API keys are required. Pixlet does not call any backend or paid AI API.
+No secret environment variables or API keys are required. Raybeans does not call any backend or paid AI API.
 
 ## Security & Routing Configuration
 
@@ -32,6 +32,6 @@ No secret environment variables or API keys are required. Pixlet does not call a
 
 1. Connect your repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
 2. Configure the build command (`npm run build`) and output directory (`dist`).
-3. After deployment, update `siteConfig.url` in `src/config/site.ts`, `public/sitemap.xml`, `public/robots.txt`, `index.html`, and `scripts/prerender.mjs` if deploying on a domain other than `https://pixlet.app`.
+3. After deployment, update `siteConfig.url` in `src/config/site.ts`, `public/sitemap.xml`, `public/robots.txt`, `index.html`, and `scripts/prerender.mjs` if deploying on a domain other than `https://raybeans.co.in`.
 4. Verify headers via browser DevTools Network tab on your deployed HTTPS URL.
 5. Run Lighthouse on desktop and mobile throttling to measure real LCP, INP, and CLS values.

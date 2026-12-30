@@ -13,7 +13,7 @@ import { buildJsonLdGraph, getRouteMeta } from '../utils/seo';
 
 afterEach(cleanup);
 
-describe('Pixlet SaaS Home directory', () => {
+describe('Raybeans SaaS Home directory', () => {
   it('renders informative hero split without forced uploader, filter tabs, tool grid, workflows, presets, and FAQ', () => {
     const { container } = render(
       <SearchProvider>
@@ -33,8 +33,8 @@ describe('Pixlet SaaS Home directory', () => {
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('input[type="file"]')).toBeNull();
 
-    // Value pillars, How Pixlet works, Common workflows sections
-    expect(screen.getByText('How Pixlet works')).toBeTruthy();
+    // Value pillars, How Raybeans works, Common workflows sections
+    expect(screen.getByText('How Raybeans works')).toBeTruthy();
     expect(screen.getByText('Common workflows')).toBeTruthy();
 
     // All 5 category filter tabs rendered
@@ -111,7 +111,7 @@ describe('Per-route SEO metadata & dynamic /convert/:pair JSON-LD', () => {
     const convertMeta = getRouteMeta('/convert/jpg-to-webp');
     expect(convertMeta.title).toContain('JPG to WebP');
 
-    const convertLd = buildJsonLdGraph(convertMeta, 'https://pixlet.app/convert/jpg-to-webp') as {
+    const convertLd = buildJsonLdGraph(convertMeta, 'https://raybeans.co.in/convert/jpg-to-webp') as {
       '@graph': Array<{ '@type': string }>;
     };
     const convertTypes = convertLd['@graph'].map((entry) => entry['@type']);

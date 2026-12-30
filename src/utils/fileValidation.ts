@@ -39,7 +39,7 @@ export function formatBytes(bytes: number): string {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
-export function sanitizeFilename(name: string, fallback = 'pixlet-output'): string {
+export function sanitizeFilename(name: string, fallback = 'raybeans-output'): string {
   const base = name.replace(/\.[^/.]+$/, '');
   const cleaned = base
     .normalize('NFKD')

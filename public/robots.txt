@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixlet.app/sitemap.xml
+Sitemap: https://raybeans.co.in/sitemap.xml

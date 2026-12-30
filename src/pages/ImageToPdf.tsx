@@ -47,7 +47,7 @@ export function ImageToPdf() {
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
   const [marginMm, setMarginMm] = useState(10);
   const [fitToPage, setFitToPage] = useState(true);
-  const [outputName, setOutputName] = useState('pixlet-document');
+  const [outputName, setOutputName] = useState('raybeans-document');
 
   const [result, setResult] = useState<GeneratedPdfResult | null>(null);
   const [isBuilding, setIsBuilding] = useState(false);
@@ -217,7 +217,7 @@ export function ImageToPdf() {
       ) : (
         <div className="space-y-4">
           {/* Compact Top Workspace: Left PDF Thumbnail + Right Actions/Download (Zero Scroll!) */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-4 items-stretch">
               {/* Left: First-page preview with page count */}
               <div className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-2 gap-1.5 min-h-[128px]">
@@ -359,7 +359,7 @@ export function ImageToPdf() {
           </div>
 
           {/* Add More + Reorder Pages */}
-          <div className="pixlet-card p-4 space-y-3">
+          <div className="raybeans-card p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[var(--color-text)]">
                 Pages ({items.length})

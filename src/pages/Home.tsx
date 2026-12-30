@@ -166,20 +166,20 @@ export function Home() {
             All-in-one image, AI &amp; brand studio in your browser
           </h1>
           <p className="max-w-xl text-[16px] sm:text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
-            Pixlet brings together fast image conversion, exact KB compression, resizing, watermarking, batch ZIP exports, client-side AI editing, PDF utilities, and customizable SVG logos — with every file processed locally on your device.
+            Raybeans brings together fast image conversion, exact KB compression, resizing, watermarking, batch ZIP exports, client-side AI editing, PDF utilities, and customizable SVG logos — with every file processed locally on your device.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#tools"
-              className="pixlet-btn-primary !h-11 !px-6 text-[15px]"
+              className="raybeans-btn-primary !h-11 !px-6 text-[15px]"
             >
               Explore All Tools
               <IconArrowRight size={17} stroke={2} aria-hidden="true" />
             </a>
             <Link
               to="/convert/jpg-to-png"
-              className="pixlet-btn-secondary !h-11 !px-5 text-[15px]"
+              className="raybeans-btn-secondary !h-11 !px-5 text-[15px]"
             >
               Open Converter
             </Link>
@@ -351,7 +351,7 @@ export function Home() {
       <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 space-y-6">
         <div className="max-w-xl space-y-1">
           <h2 className="text-[22px] sm:text-[26px] font-bold text-[var(--color-text)]">
-            How Pixlet works
+            How Raybeans works
           </h2>
           <p className="text-[14px] text-[var(--color-text-secondary)]">
             Three straightforward steps from raw file to download-ready result.
@@ -389,7 +389,7 @@ export function Home() {
           </div>
           <Link
             to="/tools/logo-finder"
-            className="pixlet-btn-primary !h-9 !px-4 text-xs"
+            className="raybeans-btn-primary !h-9 !px-4 text-xs"
           >
             Browse All Assets
             <IconArrowRight size={14} stroke={2} />

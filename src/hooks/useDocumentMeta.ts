@@ -49,10 +49,10 @@ export function useDocumentMeta(): void {
     canonicalLink.setAttribute('href', canonical);
 
     // Inject route-specific JSON-LD structured data for rich Google snippets
-    let ldScript = document.querySelector<HTMLScriptElement>('script#pixlet-route-jsonld');
+    let ldScript = document.querySelector<HTMLScriptElement>('script#raybeans-route-jsonld');
     if (!ldScript) {
       ldScript = document.createElement('script');
-      ldScript.id = 'pixlet-route-jsonld';
+      ldScript.id = 'raybeans-route-jsonld';
       ldScript.type = 'application/ld+json';
       document.head.appendChild(ldScript);
     }

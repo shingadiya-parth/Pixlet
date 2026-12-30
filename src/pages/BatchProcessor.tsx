@@ -99,7 +99,7 @@ export function BatchProcessor() {
       ) : (
         <div className="space-y-4">
           {/* Batch Settings */}
-          <div className="pixlet-card p-4 sm:p-5">
+          <div className="raybeans-card p-4 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
               <div>
                 <label
@@ -197,14 +197,14 @@ export function BatchProcessor() {
           </div>
 
           {/* Queue list */}
-          <div className="pixlet-card p-4 space-y-3">
+          <div className="raybeans-card p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold text-[var(--color-text)]">
                 Queue ({files.length} / 10 images)
               </p>
               <div className="flex items-center gap-2">
                 {files.length < 10 && (
-                  <label className="pixlet-btn-secondary !h-8 !px-3 text-xs cursor-pointer">
+                  <label className="raybeans-btn-secondary !h-8 !px-3 text-xs cursor-pointer">
                     + Add More
                     <input
                       type="file"
@@ -307,8 +307,8 @@ export function BatchProcessor() {
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     type="button"
-                    onClick={() => triggerBlobDownload(zipOutput.blob, `pixlet-batch-${format}.zip`)}
-                    className="pixlet-btn-primary w-full sm:flex-1 !min-w-0 !h-[44px]"
+                    onClick={() => triggerBlobDownload(zipOutput.blob, `raybeans-batch-${format}.zip`)}
+                    className="raybeans-btn-primary w-full sm:flex-1 !min-w-0 !h-[44px]"
                   >
                     <IconZip size={18} stroke={1.75} className="shrink-0" />
                     <span className="truncate">Download .ZIP Archive</span>
@@ -319,7 +319,7 @@ export function BatchProcessor() {
                       setFiles([]);
                       setZipOutput(null);
                     }}
-                    className="pixlet-btn-secondary w-full sm:w-auto !min-w-0 !h-[44px]"
+                    className="raybeans-btn-secondary w-full sm:w-auto !min-w-0 !h-[44px]"
                   >
                     <span className="truncate">Process Another Batch</span>
                   </button>
@@ -329,7 +329,7 @@ export function BatchProcessor() {
               <button
                 type="button"
                 onClick={handleRunBatch}
-                className="pixlet-btn-primary w-full !h-[44px]"
+                className="raybeans-btn-primary w-full !h-[44px]"
               >
                 Convert &amp; Zip {files.length} {files.length === 1 ? 'Image' : 'Images'}
               </button>

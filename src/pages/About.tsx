@@ -13,7 +13,7 @@ export function About() {
             About {siteConfig.name}
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
-            Simple tools for photos, signatures, and PDFs. No account, no fuss.
+            {siteConfig.name} (raybeans.co.in) offers simple, free browser tools for photos, signatures, and PDFs. No account, no fuss.
           </p>
         </header>
 
@@ -40,10 +40,10 @@ export function About() {
           </section>
 
           <div className="py-5 flex flex-wrap gap-3">
-            <Link to="/tools/photo-resizer" className="pixlet-btn-primary">
+            <Link to="/tools/photo-resizer" className="raybeans-btn-primary">
               Open Photo Resizer
             </Link>
-            <Link to="/privacy-policy" className="pixlet-btn-secondary">
+            <Link to="/privacy-policy" className="raybeans-btn-secondary">
               Privacy Policy
             </Link>
           </div>

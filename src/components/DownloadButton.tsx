@@ -68,7 +68,7 @@ export function DownloadButton({
       onPointerLeave={magnetic.onPointerLeave}
       disabled={disabled || phase === 'working'}
       style={disabled ? undefined : magnetic.buttonStyle}
-      className={`pixlet-btn-download px-4 text-sm h-[42px] ${bgOverride} ${className}`}
+      className={`raybeans-btn-download px-4 text-sm h-[42px] ${bgOverride} ${className}`}
     >
       {/* Inline progress fill bar while working */}
       {phase === 'working' && (

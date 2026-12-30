@@ -140,7 +140,7 @@ export function PdfCompressor() {
       ) : (
         <div className="space-y-4">
           {/* Compact Left PDF Badge + Right Progress/Result/Download Card (Zero Scroll!) */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-4 items-stretch">
               {/* Left: PDF file card thumbnail */}
               <div className="flex min-w-0 flex-col items-center justify-between rounded-xl border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg)] p-2 gap-1.5 min-h-[128px]">
@@ -226,7 +226,7 @@ export function PdfCompressor() {
                       disabled={isWorking}
                       aria-live="polite"
                       style={magnetic.buttonStyle}
-                      className="pixlet-btn-primary w-full px-4 text-[13px] h-[38px]"
+                      className="raybeans-btn-primary w-full px-4 text-[13px] h-[38px]"
                     >
                       <span className="relative z-10 inline-flex items-center gap-1.5" style={magnetic.labelStyle}>
                         <span>Compress PDF</span>
@@ -239,7 +239,7 @@ export function PdfCompressor() {
           </div>
 
           {/* Compact Compression Settings Card below */}
-          <div className="pixlet-card p-4 sm:p-5 space-y-3">
+          <div className="raybeans-card p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-semibold text-[var(--color-text)]">Compression mode</p>
               {isDone && (

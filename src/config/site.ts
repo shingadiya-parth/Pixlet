@@ -1,17 +1,17 @@
 export const siteConfig = {
-  name: 'Pixlet',
+  name: 'Raybeans',
   tagline: 'Fast, private photo & PDF tools.',
   description:
     'Free browser-based image converter, compressor, resizer, AI background remover, upscaler, OCR, batch processor, logo finder, and PDF tools — all on your device.',
-  url: 'https://pixlet.app',
+  url: 'https://raybeans.co.in',
   version: '3.0.0',
-  contactEmail: 'hello@pixlet.app',
+  contactEmail: 'support@raybeans.co.in',
   defaultLocale: 'en' as const,
   supportedLocales: ['en'] as const,
   plannedLocales: ['gu', 'hi'] as const,
   logo: {
     markPath: '/favicon.svg',
-    alt: 'Pixlet',
+    alt: 'Raybeans',
   },
   theme: {
     primary: '#4f46e5',
@@ -45,7 +45,7 @@ export const siteConfig = {
     },
   },
   seo: {
-    defaultTitle: 'Pixlet — Free Image Converter, AI Photo Studio & Brand Assets',
+    defaultTitle: 'Raybeans — Free Image Converter, AI Photo Studio & Brand Assets',
     defaultDescription:
       'Convert, compress, resize, crop, watermark, batch process images, remove backgrounds, upscale photos, extract text with OCR, and download SVG logos in your browser.',
     ogImage: '/og-image.jpg',

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'pixlet-theme';
+const STORAGE_KEY = 'raybeans-theme';
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';

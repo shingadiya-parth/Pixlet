@@ -12,7 +12,7 @@ if (!fs.existsSync(templatePath)) {
 
 const template = fs.readFileSync(templatePath, 'utf8');
 const seoRoutes = JSON.parse(fs.readFileSync(seoJsonPath, 'utf8'));
-const SITE_URL = 'https://pixlet.app';
+const SITE_URL = 'https://raybeans.co.in';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function escapeHtml(value) {
@@ -27,7 +27,7 @@ function buildJsonLd(route, canonical) {
   const graph = [
     {
       '@type': 'WebApplication',
-      name: route.path === '/' ? 'Pixlet' : `${route.h1} — Pixlet`,
+      name: route.path === '/' ? 'Raybeans' : `${route.h1} — Raybeans`,
       url: canonical,
       applicationCategory: route.category || 'UtilitiesApplication',
       operatingSystem: 'All',
@@ -131,7 +131,7 @@ for (const route of routes) {
 
   const staticContent = `<main style="max-width:780px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${escapeHtml(
     route.h1
-  )}</h1><p>${escapeHtml(route.summary || route.description)}</p>${stepsHtml}${faqHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Pixlet Home</a> · ${allToolLinksHtml}</nav></main>`;
+  )}</h1><p>${escapeHtml(route.summary || route.description)}</p>${stepsHtml}${faqHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Raybeans Home</a> · ${allToolLinksHtml}</nav></main>`;
 
   html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
 
@@ -159,14 +159,14 @@ fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
 // Emit a clean static 404.html with noindex, nofollow for hosts that serve it directly
 let notFoundHtml = template;
-notFoundHtml = notFoundHtml.replace(/<title>.*?<\/title>/s, '<title>Page Not Found | Pixlet</title>');
+notFoundHtml = notFoundHtml.replace(/<title>.*?<\/title>/s, '<title>Page Not Found | Raybeans</title>');
 notFoundHtml = notFoundHtml.replace(
   /<meta name="robots" content=".*?" \/>/,
   '<meta name="robots" content="noindex, nofollow" />'
 );
 notFoundHtml = notFoundHtml.replace(
   /<meta\s+name="description"[\s\S]*?\/>/,
-  '<meta name="description" content="The requested page could not be found on Pixlet." />'
+  '<meta name="description" content="The requested page could not be found on Raybeans." />'
 );
 notFoundHtml = notFoundHtml.replace(
   '<div id="root"></div>',

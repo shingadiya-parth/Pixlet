@@ -44,7 +44,7 @@ export function getRouteMeta(pathname: string): ExtendedRouteMeta {
     const to = (parts[1] || 'PNG').toUpperCase();
     return {
       path: cleanPath,
-      title: `${from} to ${to} Converter — Free Online | Pixlet`,
+      title: `${from} to ${to} Converter — Free Online | Raybeans`,
       description: `Convert ${from} images to ${to} privately in your browser with quality controls and before/after preview.`,
       h1: `${from} to ${to} Converter`,
       breadcrumbLabel: `${from} to ${to}`,
@@ -53,8 +53,8 @@ export function getRouteMeta(pathname: string): ExtendedRouteMeta {
   }
   return {
     path: cleanPath,
-    title: 'Page Not Found | Pixlet',
-    description: 'The requested page could not be found on Pixlet.',
+    title: 'Page Not Found | Raybeans',
+    description: 'The requested page could not be found on Raybeans.',
     h1: 'Page Not Found',
     breadcrumbLabel: 'Not Found',
     isNotFound: true,

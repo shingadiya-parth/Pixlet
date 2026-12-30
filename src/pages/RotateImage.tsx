@@ -150,7 +150,7 @@ export function RotateImage() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-4 items-stretch">
               <div className="flex min-w-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-2 min-h-[132px] max-h-[190px] overflow-hidden">
                 <canvas
@@ -193,12 +193,12 @@ export function RotateImage() {
             </div>
           </div>
 
-          <div className="pixlet-card p-4 sm:p-5 space-y-4">
+          <div className="raybeans-card p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setAngle((a) => (a - 90 + 360) % 360)}
-                className="pixlet-btn-secondary h-9 px-3 text-xs"
+                className="raybeans-btn-secondary h-9 px-3 text-xs"
               >
                 <IconRotate size={15} stroke={1.75} aria-hidden="true" />
                 Rotate Left
@@ -206,7 +206,7 @@ export function RotateImage() {
               <button
                 type="button"
                 onClick={() => setAngle((a) => (a + 90) % 360)}
-                className="pixlet-btn-secondary h-9 px-3 text-xs"
+                className="raybeans-btn-secondary h-9 px-3 text-xs"
               >
                 <IconRotateClockwise size={15} stroke={1.75} aria-hidden="true" />
                 Rotate Right

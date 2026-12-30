@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-[100svh] flex items-center justify-center p-6 bg-[var(--color-bg)]">
-          <div className="pixlet-card max-w-md w-full p-8 text-center">
+          <div className="raybeans-card max-w-md w-full p-8 text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-error-soft)] text-[var(--color-error)]">
               <IconAlertTriangle size={24} stroke={1.75} aria-hidden="true" />
             </div>
@@ -54,7 +54,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="pixlet-btn-primary mt-6 px-5 py-2.5 text-sm"
+              className="raybeans-btn-primary mt-6 px-5 py-2.5 text-sm"
             >
               <IconRotate size={16} stroke={1.75} aria-hidden="true" />
               Return to Home

@@ -125,7 +125,7 @@ export async function buildPdfFromImages(
   }
 
   const blob = new Blob([copyBuffer], { type: 'application/pdf' });
-  const filename = `${sanitizeFilename(opts.outputName, 'pixlet-document')}.pdf`;
+  const filename = `${sanitizeFilename(opts.outputName, 'raybeans-document')}.pdf`;
 
   return {
     blob,
@@ -204,7 +204,7 @@ export async function compressPdfFile(
       originalBytes,
       compressedBytes: blob.size,
       pageCount: verifyDoc.getPageCount(),
-      filename: `${sanitizeFilename(opts.outputName, 'pixlet-optimized')}.pdf`,
+      filename: `${sanitizeFilename(opts.outputName, 'raybeans-optimized')}.pdf`,
       mode: 'rewrite',
       reductionPercent,
       textSelectable: true,
@@ -279,7 +279,7 @@ export async function compressPdfFile(
       originalBytes,
       compressedBytes: blob.size,
       pageCount: verified.getPageCount(),
-      filename: `${sanitizeFilename(opts.outputName, 'pixlet-compressed')}.pdf`,
+      filename: `${sanitizeFilename(opts.outputName, 'raybeans-compressed')}.pdf`,
       mode: 'rasterize',
       reductionPercent,
       textSelectable: false,

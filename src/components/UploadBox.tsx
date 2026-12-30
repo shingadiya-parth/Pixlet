@@ -181,7 +181,7 @@ export function UploadBox({
             onPointerLeave={magnetic.onPointerLeave}
             onClick={spawnRipple}
             style={magnetic.buttonStyle}
-            className="relative overflow-hidden pixlet-btn-primary px-6"
+            className="relative overflow-hidden raybeans-btn-primary px-6"
           >
             {ripples.map((ripple) => (
               <span
@@ -209,7 +209,7 @@ export function UploadBox({
                 setUrlOpen((v) => !v);
                 setUrlError(null);
               }}
-              className="pixlet-btn-secondary !h-[40px] !px-3.5 text-[13px]"
+              className="raybeans-btn-secondary !h-[40px] !px-3.5 text-[13px]"
             >
               <IconLink size={16} stroke={1.75} aria-hidden="true" />
               <span>Paste URL</span>
@@ -241,7 +241,7 @@ export function UploadBox({
           <button
             type="submit"
             disabled={urlLoading}
-            className="pixlet-btn-primary !h-9 !px-4 text-xs"
+            className="raybeans-btn-primary !h-9 !px-4 text-xs"
           >
             {urlLoading ? (
               <>

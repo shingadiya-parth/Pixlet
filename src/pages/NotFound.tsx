@@ -12,11 +12,11 @@ export function NotFound() {
         This page does not exist or may have moved.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <Link to="/" className="pixlet-btn-primary px-4 text-sm h-10">
+        <Link to="/" className="raybeans-btn-primary px-4 text-sm h-10">
           <IconArrowLeft size={16} stroke={1.75} aria-hidden="true" />
           Back Home
         </Link>
-        <Link to="/tools/photo-resizer" className="pixlet-btn-secondary px-4 text-sm h-10">
+        <Link to="/tools/photo-resizer" className="raybeans-btn-secondary px-4 text-sm h-10">
           Open Photo Resizer
         </Link>
       </div>

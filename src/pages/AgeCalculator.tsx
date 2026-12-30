@@ -22,7 +22,7 @@ export function AgeCalculator() {
     >
       <div className={`grid grid-cols-1 gap-5 ${evaluation ? 'lg:grid-cols-12' : 'max-w-md'}`}>
         <div className={evaluation ? 'lg:col-span-5' : ''}>
-          <div className="pixlet-card p-5 space-y-4">
+          <div className="raybeans-card p-5 space-y-4">
             <DatePickerField
               label="Date of birth"
               value={dob}
@@ -40,7 +40,7 @@ export function AgeCalculator() {
               <button
                 type="button"
                 onClick={() => setCutoff(todayIsoDate())}
-                className="pixlet-btn-secondary px-3.5 text-xs h-9"
+                className="raybeans-btn-secondary px-3.5 text-xs h-9"
               >
                 Use Today
               </button>
@@ -60,7 +60,7 @@ export function AgeCalculator() {
 
         {evaluation && (
           <div className="lg:col-span-7">
-            <div className="pixlet-card p-5 sm:p-6">
+            <div className="raybeans-card p-5 sm:p-6">
               {!evaluation.ok ? (
                 <ErrorMessage title="Invalid date range" message={evaluation.error} />
               ) : (

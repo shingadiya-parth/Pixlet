@@ -20,7 +20,7 @@ export function PrivacyPolicy() {
           <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[var(--color-text)]">Files stay on your device</h2>
             <p>
-              Every photo, signature, and PDF you open in {siteConfig.name} is edited right inside your browser. We do not upload, store, or view your files on any server.
+              Every photo, signature, and PDF you open on {siteConfig.name} (raybeans.co.in) is edited right inside your browser. We do not upload, store, or view your files on any server.
             </p>
           </section>
 

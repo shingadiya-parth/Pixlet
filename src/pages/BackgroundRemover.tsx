@@ -159,7 +159,7 @@ export function BackgroundRemover() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px] items-start">
               <div className="transparency-grid min-w-0 flex min-h-[260px] max-h-[420px] items-center justify-center rounded-xl border border-[var(--color-border)] p-2 overflow-hidden">
                 <canvas

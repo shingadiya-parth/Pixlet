@@ -46,7 +46,7 @@ export function QuickToolFab() {
       {/* Inline SVG gooey filter (zero external assets) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
-          <filter id="pixlet-goo" x="-60%" y="-380%" width="220%" height="520%">
+          <filter id="raybeans-goo" x="-60%" y="-380%" width="220%" height="520%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
             <feColorMatrix
               in="blur"
@@ -69,7 +69,7 @@ export function QuickToolFab() {
 
       <div
         className="relative z-20 flex flex-col items-end gap-2"
-        style={{ filter: 'url(#pixlet-goo)' }}
+        style={{ filter: 'url(#raybeans-goo)' }}
       >
         {actions.map(({ to, label, Icon }, idx) => {
           const offsetY = open ? -(idx + 1) * 56 : 0;

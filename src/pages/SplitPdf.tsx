@@ -109,7 +109,7 @@ export function SplitPdf() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-4 items-stretch">
               <div className="flex min-w-0 flex-col items-center justify-between rounded-xl border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg)] p-2 gap-1.5 min-h-[128px]">
                 <div className="flex flex-1 flex-col items-center justify-center gap-1 text-center">
@@ -190,7 +190,7 @@ export function SplitPdf() {
             </div>
           </div>
 
-          <div className="pixlet-card p-4 space-y-3">
+          <div className="raybeans-card p-4 space-y-3">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"

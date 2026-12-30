@@ -156,7 +156,7 @@ export function NameDatePhoto() {
       ) : (
         <div className="space-y-4">
           {/* Compact Left Preview + Right Download Card */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-4 lg:grid-cols-[210px_minmax(0,1fr)] items-stretch">
               <div className="flex min-w-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-1.5 sm:p-2 min-h-[132px] max-h-[190px] sm:max-h-[220px] overflow-hidden">
                 <canvas
@@ -235,7 +235,7 @@ export function NameDatePhoto() {
           </PreviewModal>
 
           {/* Compact Caption Details Card */}
-          <div className="pixlet-card p-4 sm:p-5 space-y-4">
+          <div className="raybeans-card p-4 sm:p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[var(--color-text)]">Caption Details</h2>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

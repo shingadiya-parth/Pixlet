@@ -319,7 +319,7 @@ export function SignatureCleaner() {
       ) : (
         <div className="space-y-4">
           {/* Compact Left Preview + Right Result/Download Card */}
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 sm:grid-cols-[186px_minmax(0,1fr)] sm:gap-4 lg:grid-cols-[220px_minmax(0,1fr)] items-stretch">
               {/* Left: Compact draggable signature preview */}
               <div className="flex min-w-0 flex-col gap-2">
@@ -445,7 +445,7 @@ export function SignatureCleaner() {
           </PreviewModal>
 
           {/* Compact Settings Card below */}
-          <div className="pixlet-card p-4 sm:p-5 space-y-4">
+          <div className="raybeans-card p-4 sm:p-5 space-y-4">
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               <label className="block">
                 <span className="text-xs font-medium text-[var(--color-text-secondary)]">Width (px)</span>

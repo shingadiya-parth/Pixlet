@@ -204,7 +204,7 @@ export function DatePickerField({ label, value, max, onChange }: DatePickerField
 
           <div
             key={monthKey}
-            className="grid grid-cols-7 gap-0.5 animate-[pixlet-stagger-in_160ms_ease_both]"
+            className="grid grid-cols-7 gap-0.5 animate-[raybeans-stagger-in_160ms_ease_both]"
           >
             {days.map((cell, idx) => {
               if (!cell.day || !cell.iso) {

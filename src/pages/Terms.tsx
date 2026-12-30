@@ -20,7 +20,7 @@ export function Terms() {
           <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[var(--color-text)]">Using {siteConfig.name}</h2>
             <p>
-              Use {siteConfig.name} only with files you have permission to edit. Keep a backup of your original file.
+              Use {siteConfig.name} (raybeans.co.in) only with files you have permission to edit. Keep a backup of your original file.
             </p>
           </section>
 

@@ -221,7 +221,7 @@ export function ImageCompressor() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="pixlet-card p-3 sm:p-4">
+          <div className="raybeans-card p-3 sm:p-4">
             <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-4 items-stretch">
               <div className="flex min-w-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-2 min-h-[132px] max-h-[190px] overflow-hidden">
                 <canvas
@@ -309,7 +309,7 @@ export function ImageCompressor() {
             )}
           </PreviewModal>
 
-          <div className="pixlet-card p-4 sm:p-5 space-y-4">
+          <div className="raybeans-card p-4 sm:p-5 space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <span className="text-xs font-medium text-[var(--color-text-secondary)]">Output format</span>

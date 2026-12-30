@@ -25,7 +25,7 @@ export function Contact() {
             Contact
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
-            Found a bug or have an idea? Send us an email directly.
+            Found a bug or have an idea for {siteConfig.name} (raybeans.co.in)? Send us an email directly.
           </p>
         </header>
 
@@ -48,15 +48,15 @@ export function Contact() {
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
-                  href={`mailto:${siteConfig.contactEmail}?subject=Pixlet%20Support`}
-                  className="pixlet-btn-primary"
+                  href={`mailto:${siteConfig.contactEmail}?subject=Raybeans%20Support`}
+                  className="raybeans-btn-primary"
                 >
                   Open Email App
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="pixlet-btn-secondary"
+                  className="raybeans-btn-secondary"
                 >
                   <IconCopy size={16} stroke={1.75} aria-hidden="true" />
                   Copy Email
