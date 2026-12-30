@@ -1,0 +1,6 @@
+{
+  "name": "Pixlet",
+  "description": "Resize photos, clean signatures, add name and date overlays, convert images to PDF, compress PDFs, and calculate age directly in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

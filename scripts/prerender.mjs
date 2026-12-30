@@ -1,0 +1,177 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const distDir = path.resolve(process.cwd(), 'dist');
+const templatePath = path.join(distDir, 'index.html');
+const seoJsonPath = path.resolve(process.cwd(), 'src', 'data', 'seoRoutes.json');
+
+if (!fs.existsSync(templatePath)) {
+  console.error('dist/index.html not found. Run vite build first.');
+  process.exit(1);
+}
+
+const template = fs.readFileSync(templatePath, 'utf8');
+const seoRoutes = JSON.parse(fs.readFileSync(seoJsonPath, 'utf8'));
+const SITE_URL = 'https://pixlet.app';
+const TODAY = new Date().toISOString().slice(0, 10);
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildJsonLd(route, canonical) {
+  const graph = [
+    {
+      '@type': 'WebApplication',
+      name: route.path === '/' ? 'Pixlet' : `${route.h1} — Pixlet`,
+      url: canonical,
+      applicationCategory: route.category || 'UtilitiesApplication',
+      operatingSystem: 'All',
+      browserRequirements: 'Requires a modern web browser with JavaScript enabled',
+      description: route.description,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+  ];
+
+  if (route.path.startsWith('/tools/') || route.path.startsWith('/convert/')) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: route.breadcrumbLabel, item: canonical },
+      ],
+    });
+  }
+
+  if (Array.isArray(route.faqs) && route.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: route.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
+const routes = Object.values(seoRoutes).filter((r) => !r.redirectOnly);
+const allToolLinksHtml = routes
+  .filter((r) => r.path.startsWith('/tools/') || r.path.startsWith('/convert/'))
+  .map((r) => `<a href="${escapeHtml(r.path)}">${escapeHtml(r.breadcrumbLabel)}</a>`)
+  .join(' · ');
+
+for (const route of routes) {
+  const canonical = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
+  let html = template;
+
+  html = html.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(route.title)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"[\s\S]*?\/>/,
+    `<meta name="description" content="${escapeHtml(route.description)}" />`
+  );
+  html = html.replace(
+    /<link rel="canonical" href=".*?" \/>/,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:url" content=".*?" \/>/,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:title" content=".*?" \/>/,
+    `<meta property="og:title" content="${escapeHtml(route.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?\/>/,
+    `<meta property="og:description" content="${escapeHtml(route.description)}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:title" content=".*?" \/>/,
+    `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
+  );
+
+  // Replace root JSON-LD with per-route @graph (WebApplication + BreadcrumbList + FAQPage)
+  const ldJson = JSON.stringify(buildJsonLd(route, canonical));
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${ldJson}</script>`
+  );
+
+  const stepsHtml =
+    Array.isArray(route.steps) && route.steps.length > 0
+      ? `<h2>How to use ${escapeHtml(route.breadcrumbLabel)}</h2><ol>${route.steps
+          .map((s) => `<li>${escapeHtml(s)}</li>`)
+          .join('')}</ol>`
+      : '';
+
+  const faqHtml =
+    Array.isArray(route.faqs) && route.faqs.length > 0
+      ? `<h2>Frequently asked questions</h2>${route.faqs
+          .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+          .join('')}`
+      : '';
+
+  const staticContent = `<main style="max-width:780px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${escapeHtml(
+    route.h1
+  )}</h1><p>${escapeHtml(route.summary || route.description)}</p>${stepsHtml}${faqHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Pixlet Home</a> · ${allToolLinksHtml}</nav></main>`;
+
+  html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
+
+  const targetDir =
+    route.path === '/' ? distDir : path.join(distDir, route.path.replace(/^\//, ''));
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+}
+
+// Keep dist/sitemap.xml strictly synced with seoRoutes.json
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes
+  .map((r) => {
+    const loc = `${SITE_URL}${r.path === '/' ? '/' : r.path}`;
+    const isTool = r.path.startsWith('/tools/') || r.path.startsWith('/convert/');
+    const priority = r.priority || (isTool ? '0.9' : '0.6');
+    const changefreq = r.path === '/' || isTool ? 'weekly' : 'monthly';
+    return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${TODAY}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  })
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+// Emit a clean static 404.html with noindex, nofollow for hosts that serve it directly
+let notFoundHtml = template;
+notFoundHtml = notFoundHtml.replace(/<title>.*?<\/title>/s, '<title>Page Not Found | Pixlet</title>');
+notFoundHtml = notFoundHtml.replace(
+  /<meta name="robots" content=".*?" \/>/,
+  '<meta name="robots" content="noindex, nofollow" />'
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="description"[\s\S]*?\/>/,
+  '<meta name="description" content="The requested page could not be found on Pixlet." />'
+);
+notFoundHtml = notFoundHtml.replace(
+  '<div id="root"></div>',
+  '<div id="root"><main style="max-width:600px;margin:0 auto;padding:80px 20px;text-align:center;font-family:system-ui,sans-serif"><h1>Page not found</h1><p>This page does not exist or may have moved.</p><p><a href="/">Back Home</a></p></main></div>'
+);
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`Prerendered ${routes.length} canonical routes, 404.html, and dist/sitemap.xml.`);

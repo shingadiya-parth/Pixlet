@@ -1,0 +1,997 @@
+{
+  "/": {
+    "path": "/",
+    "title": "Pixlet — Free Image Converter, AI Photo Studio & Brand Assets",
+    "description": "Convert, compress, resize, crop, watermark, batch process images, remove backgrounds, upscale photos, extract text with OCR, and download SVG logos in your browser.",
+    "h1": "Every image, AI, and brand tool in one fast workspace",
+    "breadcrumbLabel": "Home",
+    "category": "UtilitiesApplication",
+    "summary": "Fast, private browser-based image converter, compressor, resizer, AI tools, batch ZIP processor, and SVG logo finder.",
+    "priority": "1.0"
+  },
+  "/tools/photo-resizer": {
+    "path": "/tools/photo-resizer",
+    "title": "Photo Resizer — Exact Pixels & KB Target | Pixlet",
+    "description": "Resize, crop, and rotate photos to exact pixel dimensions and fit JPG output into your target KB range privately in your browser.",
+    "h1": "Photo Resizer",
+    "breadcrumbLabel": "Photo Resizer",
+    "category": "MultimediaApplication",
+    "summary": "Resize JPG and PNG photos to exact width, height, and file size in KB right inside your browser.",
+    "priority": "0.95",
+    "steps": [
+      "Upload or paste a JPG or PNG photo.",
+      "Pick a sample preset or enter your exact width, height, and Max KB.",
+      "Drag the small preview to center your photo, then tap Download JPG."
+    ],
+    "tips": [
+      "Leave Min KB empty unless a form asks for a specific minimum size.",
+      "If the photo looks tight, adjust zoom inside Advanced settings before downloading."
+    ],
+    "related": ["image-compressor", "smart-converter", "signature-cleaner", "name-date-photo"],
+    "faqs": [
+      {
+        "q": "Can I resize a photo to 50 KB or 20 KB?",
+        "a": "Yes. Enter 50 or 20 in the Max KB box and Pixlet adjusts JPG quality automatically to fit."
+      },
+      {
+        "q": "Does Photo Resizer keep my photo private?",
+        "a": "Yes. All resizing happens inside your browser, and your image is not uploaded anywhere."
+      },
+      {
+        "q": "Are the built-in presets official sizes?",
+        "a": "No. They are sample starting dimensions you can edit to match any exact requirement."
+      }
+    ]
+  },
+  "/tools/image-compressor": {
+    "path": "/tools/image-compressor",
+    "title": "Image Compressor — Reduce Photo Size in KB & MB | Pixlet",
+    "description": "Compress JPG, PNG, and WebP images to smaller KB or MB sizes without leaving your browser. Compare quality before downloading.",
+    "h1": "Image Compressor",
+    "breadcrumbLabel": "Image Compressor",
+    "category": "MultimediaApplication",
+    "summary": "Reduce large MB photos into compact KB images with real before-and-after size savings and a visual compare slider.",
+    "priority": "0.95",
+    "steps": [
+      "Upload or paste any JPG, PNG, or WebP photo.",
+      "Choose a target Max KB or drag the quality slider to balance sharpness and size.",
+      "Check the saved percentage, compare before/after, and tap Download."
+    ],
+    "tips": [
+      "Exporting screenshots or photos as JPG or WebP usually saves much more space than PNG.",
+      "Use Compare to inspect text and faces before downloading the smaller file."
+    ],
+    "related": ["photo-resizer", "smart-converter", "batch-processor", "pdf-compressor"],
+    "faqs": [
+      {
+        "q": "How do I reduce a photo from MB to KB?",
+        "a": "Upload your photo, set a target Max KB such as 100 or 200, and download the compressed file immediately."
+      },
+      {
+        "q": "Does compressing a photo reduce its pixel dimensions?",
+        "a": "Only if you choose a max width. Otherwise Pixlet lowers file size by adjusting compression quality."
+      },
+      {
+        "q": "Which formats can I compress?",
+        "a": "You can upload JPG, PNG, WebP, or AVIF images and export as JPG or WebP for smaller sizes."
+      }
+    ]
+  },
+  "/tools/image-cropper": {
+    "path": "/tools/image-cropper",
+    "title": "Image Cropper — Aspect Ratio & Exact Crop | Pixlet",
+    "description": "Crop photos online with drag-and-drop framing and aspect ratio presets including 1:1, 4:3, 16:9, 3:4, and 35:45 portrait ratios.",
+    "h1": "Image Cropper",
+    "breadcrumbLabel": "Image Cropper",
+    "category": "MultimediaApplication",
+    "summary": "Frame and crop JPG, PNG, WebP, or AVIF images with exact aspect ratio presets and download clean high-resolution output.",
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste an image you want to crop.",
+      "Select an aspect ratio like 1:1, 4:3, 16:9, or Free, then drag the crop frame.",
+      "Inspect the exact cropped dimensions and click Download."
+    ],
+    "tips": [
+      "Use 1:1 for square profile pictures and 16:9 for banners or slides.",
+      "Use 35:45 for portrait ID-style framing, then resize to exact KB if needed."
+    ],
+    "related": ["photo-resizer", "rotate-image", "image-filters", "image-compressor"],
+    "faqs": [
+      {
+        "q": "Can I keep the original photo quality when cropping?",
+        "a": "Yes. Choose PNG for lossless output or JPG at high quality."
+      },
+      {
+        "q": "Does Image Cropper work on mobile touch screens?",
+        "a": "Yes. You can drag the crop frame and corners directly with your finger on phones and tablets."
+      }
+    ]
+  },
+  "/tools/rotate-image": {
+    "path": "/tools/rotate-image",
+    "title": "Rotate & Flip Image — 90°, 180° & Mirror | Pixlet",
+    "description": "Rotate sideways photos left or right, turn upside-down images 180 degrees, or flip horizontally and vertically directly in your browser.",
+    "h1": "Rotate & Flip Image",
+    "breadcrumbLabel": "Rotate & Flip",
+    "category": "MultimediaApplication",
+    "summary": "Fix sideways or mirrored photos with one-tap 90-degree turns, fine angle rotation, and horizontal or vertical flip controls.",
+    "priority": "0.85",
+    "steps": [
+      "Upload or paste your sideways or mirrored photo.",
+      "Tap Rotate Left, Rotate Right, Flip H, or Flip V, or adjust the angle slider.",
+      "Download the corrected image as JPG, PNG, or WebP."
+    ],
+    "tips": [
+      "Flip Horizontal creates a mirror image—helpful for selfie shots with reversed text.",
+      "Use the fine angle slider to straighten slightly tilted document scans."
+    ],
+    "related": ["photo-resizer", "image-filters", "watermark", "image-compressor"],
+    "faqs": [
+      {
+        "q": "Will rotating an image reduce its quality?",
+        "a": "Exporting as PNG keeps exact pixel sharpness, while high-quality JPG keeps file size small."
+      },
+      {
+        "q": "Can I flip an image both horizontally and vertically?",
+        "a": "Yes. Toggle both flip buttons together and preview the result instantly."
+      }
+    ]
+  },
+  "/tools/image-filters": {
+    "path": "/tools/image-filters",
+    "title": "Image Filters & Black and White Converter | Pixlet",
+    "description": "Convert photos to black and white, sepia, or adjust brightness, contrast, saturation, and invert colors with instant before-and-after preview.",
+    "h1": "Image Filters & B&W",
+    "breadcrumbLabel": "Image Filters",
+    "category": "MultimediaApplication",
+    "summary": "Apply grayscale, sepia, brightness, contrast, saturation, or invert filters locally and compare side by side before downloading.",
+    "priority": "0.85",
+    "steps": [
+      "Upload or paste a photo from your device.",
+      "Pick a quick preset like Black & White or tune brightness, contrast, and saturation.",
+      "Open Compare to check the difference, then tap Download."
+    ],
+    "tips": [
+      "Increase contrast slightly on grayscale document scans to make faint text clearer.",
+      "Tap Reset anytime to return to the original unedited colors."
+    ],
+    "related": ["signature-cleaner", "rotate-image", "image-upscaler", "image-compressor"],
+    "faqs": [
+      {
+        "q": "How do I turn a color photo black and white?",
+        "a": "Upload your image and click the B&W preset button, then download your black-and-white file."
+      },
+      {
+        "q": "Are my photos sent to a server for filtering?",
+        "a": "No. Filters are applied using your browser canvas directly on your device."
+      }
+    ]
+  },
+  "/tools/signature-cleaner": {
+    "path": "/tools/signature-cleaner",
+    "title": "Signature Cleaner — White Background & KB Limit | Pixlet",
+    "description": "Clean ink signatures onto a pure white background with grayscale, brightness, contrast, threshold, and target KB size in your browser.",
+    "h1": "Signature Cleaner",
+    "breadcrumbLabel": "Signature Cleaner",
+    "category": "MultimediaApplication",
+    "summary": "Remove gray paper shadows from photographed signatures and export a crisp, readable JPG within your size limit.",
+    "priority": "0.95",
+    "steps": [
+      "Upload a clear photo or scan of your signature on white paper.",
+      "Keep White background cleanup turned on and center your signature by dragging.",
+      "Verify ink coverage shows readable, then tap Download JPG."
+    ],
+    "tips": [
+      "Photograph your signature in bright, even daylight to avoid heavy hand shadows.",
+      "If the ink looks too faint or blank, lower the Threshold slider inside Advanced settings."
+    ],
+    "related": ["photo-resizer", "name-date-photo", "image-filters", "image-compressor"],
+    "faqs": [
+      {
+        "q": "Why is the Download button disabled on my signature?",
+        "a": "If the cleaned result looks nearly blank or unreadable, Pixlet disables download so you can lower the threshold first."
+      },
+      {
+        "q": "Can I keep my signature under 20 KB?",
+        "a": "Yes. Set Max KB to 20 and Pixlet optimizes JPG quality to meet the limit while checking ink visibility."
+      }
+    ]
+  },
+  "/tools/name-date-photo": {
+    "path": "/tools/name-date-photo",
+    "title": "Name & Date on Photo — Clean Text Strip | Pixlet",
+    "description": "Add your name and date on a clean strip above or below any photo with custom font, size, color, and alignment right in your browser.",
+    "h1": "Name and Date on Photo",
+    "breadcrumbLabel": "Name & Date",
+    "category": "MultimediaApplication",
+    "summary": "Place clear name and date text directly on a bottom or top white band of any photograph with instant live preview.",
+    "priority": "0.9",
+    "steps": [
+      "Upload your JPG or PNG photograph.",
+      "Type your Full Name and Date Text and choose Bottom or Top strip.",
+      "Check the small preview and tap Download JPG."
+    ],
+    "tips": [
+      "Use simple dark text on a white strip so printed and digital copies stay easy to read.",
+      "Open Advanced settings only if you want to adjust font style, padding, or strip colors."
+    ],
+    "related": ["photo-resizer", "signature-cleaner", "image-compressor", "watermark"],
+    "faqs": [
+      {
+        "q": "Does adding name and date cover my face?",
+        "a": "No. The text strip is added as a clean separate band below or above your photo."
+      },
+      {
+        "q": "Can I use any date format?",
+        "a": "Yes. Enter any date format you prefer, such as DD/MM/YYYY or MM-DD-YYYY."
+      }
+    ]
+  },
+  "/tools/jpg-to-png": {
+    "path": "/tools/jpg-to-png",
+    "title": "JPG to PNG Converter — Free Online Tool | Pixlet",
+    "description": "Convert JPG and JPEG photos to lossless PNG images instantly in your browser. Zero uploads, clean preview, and one-tap download.",
+    "h1": "JPG to PNG Converter",
+    "breadcrumbLabel": "JPG to PNG",
+    "category": "MultimediaApplication",
+    "summary": "Change any JPG or JPEG image into a crisp lossless PNG file directly inside your browser.",
+    "redirectOnly": true,
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste a JPG or JPEG image.",
+      "Preview the output dimensions and PNG file size on the right.",
+      "Click Download PNG to save it to your device."
+    ],
+    "tips": [
+      "PNG files are lossless and avoid adding new compression artifacts when re-editing.",
+      "PNG files are often larger than JPG photos—use Image Compressor if you need a smaller file."
+    ],
+    "related": ["smart-converter", "batch-processor", "image-compressor", "image-to-pdf"],
+    "faqs": [
+      {
+        "q": "Does converting JPG to PNG make the photo transparent?",
+        "a": "No. JPG images do not contain transparency, so the converted PNG keeps the same solid background."
+      },
+      {
+        "q": "Why is the PNG larger than my JPG?",
+        "a": "PNG uses lossless compression, which preserves every pixel accurately and is larger for detailed photographs."
+      }
+    ]
+  },
+  "/tools/png-to-jpg": {
+    "path": "/tools/png-to-jpg",
+    "title": "PNG to JPG Converter — Smaller Size & White BG | Pixlet",
+    "description": "Convert PNG images to lightweight JPG files with adjustable quality and custom background color for transparent areas right in your browser.",
+    "h1": "PNG to JPG Converter",
+    "breadcrumbLabel": "PNG to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Turn large PNG screenshots and graphics into compact JPG files with a clean solid background color.",
+    "redirectOnly": true,
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste a PNG image.",
+      "Pick a background fill color (white by default) and JPG quality.",
+      "Check your file size savings and click Download JPG."
+    ],
+    "tips": [
+      "Because JPG does not support transparency, transparent PNG areas fill with your chosen color.",
+      "Lowering JPG quality slightly around 80–85% usually saves lots of space with crisp visuals."
+    ],
+    "related": ["smart-converter", "image-compressor", "batch-processor", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "What happens to transparent areas in PNG to JPG?",
+        "a": "Pixlet fills transparent areas with white by default, or any background color you choose."
+      },
+      {
+        "q": "Is PNG to JPG good for reducing screenshot size?",
+        "a": "Yes. Converting large photo screenshots from PNG to JPG often cuts file size dramatically."
+      }
+    ]
+  },
+  "/tools/webp-to-jpg": {
+    "path": "/tools/webp-to-jpg",
+    "title": "WebP to JPG & PNG Converter — Free Online | Pixlet",
+    "description": "Convert WebP images to widely compatible JPG or PNG files instantly in your browser. View size, compare results, and download cleanly.",
+    "h1": "WebP to JPG Converter",
+    "breadcrumbLabel": "WebP to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Change modern WebP downloads into standard JPG or PNG images that open smoothly in every app and form.",
+    "redirectOnly": true,
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste a WebP image.",
+      "Choose JPG (smaller size) or PNG (lossless with transparency).",
+      "Tap Download to save your converted image."
+    ],
+    "tips": [
+      "Pick PNG if your WebP image has a transparent logo or cutout background.",
+      "Pick JPG when uploading photos to portals that only accept JPG files."
+    ],
+    "related": ["smart-converter", "batch-processor", "image-compressor", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Can I convert WebP to PNG instead of JPG?",
+        "a": "Yes. Switch the output format button between JPG and PNG anytime before downloading."
+      },
+      {
+        "q": "Why won't some apps open WebP images?",
+        "a": "Older editors and upload forms only accept JPG or PNG, so converting WebP fixes compatibility."
+      }
+    ]
+  },
+  "/tools/image-to-webp": {
+    "path": "/tools/image-to-webp",
+    "title": "Image to WebP Converter — JPG & PNG to WebP | Pixlet",
+    "description": "Convert JPG and PNG photos to lightweight WebP images for faster websites and smaller storage directly in your browser.",
+    "h1": "Image to WebP Converter",
+    "breadcrumbLabel": "Image to WebP",
+    "category": "MultimediaApplication",
+    "summary": "Optimize JPG and PNG files into modern WebP images with live quality control and real file size savings.",
+    "redirectOnly": true,
+    "priority": "0.85",
+    "steps": [
+      "Upload or paste a JPG or PNG image.",
+      "Adjust the WebP quality slider to balance clarity and size.",
+      "Check the exact saved percentage and click Download WebP."
+    ],
+    "tips": [
+      "WebP preserves transparency from PNG while typically taking less disk space.",
+      "Quality around 78–85% works great for most blog photos and web banners."
+    ],
+    "related": ["smart-converter", "image-compressor", "batch-processor", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Is WebP smaller than JPG?",
+        "a": "For most photos and graphics, WebP produces noticeably smaller files at similar visual quality."
+      },
+      {
+        "q": "Does WebP keep PNG transparency?",
+        "a": "Yes. Transparent pixels in PNG images remain transparent when exported to WebP."
+      }
+    ]
+  },
+  "/tools/avif-to-jpg": {
+    "path": "/tools/avif-to-jpg",
+    "title": "AVIF to JPG & PNG Converter — Free Online | Pixlet",
+    "description": "Convert AVIF images into standard JPG or PNG files using your browser's native decoder. Private local conversion with clear format feedback.",
+    "h1": "AVIF to JPG Converter",
+    "breadcrumbLabel": "AVIF to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Convert AVIF photos downloaded from modern websites into widely supported JPG or PNG files directly on your device.",
+    "redirectOnly": true,
+    "priority": "0.9",
+    "steps": [
+      "Upload an AVIF image file.",
+      "Choose JPG or PNG output and pick quality or background color.",
+      "Inspect the converted preview and tap Download."
+    ],
+    "tips": [
+      "Use Chrome, Edge, Firefox, or modern Safari for native AVIF decoding.",
+      "Choose PNG if your AVIF file includes transparency."
+    ],
+    "related": ["smart-converter", "batch-processor", "image-compressor", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Why convert AVIF to JPG?",
+        "a": "Many upload forms, older apps, and editors do not accept AVIF yet, so converting to JPG makes it usable everywhere."
+      },
+      {
+        "q": "What if my browser cannot open an AVIF file?",
+        "a": "Pixlet shows a clear message immediately so you can open the tool in an updated Chrome, Edge, or Safari browser."
+      }
+    ]
+  },
+  "/convert/avif-to-jpg": {
+    "path": "/convert/avif-to-jpg",
+    "title": "AVIF to JPG & PNG Converter — Free Online | Pixlet",
+    "description": "Convert AVIF images into standard JPG or PNG files using your browser's native decoder. Private local conversion with clear format feedback.",
+    "h1": "AVIF to JPG Converter",
+    "breadcrumbLabel": "AVIF to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Convert AVIF photos downloaded from modern websites into widely supported JPG or PNG files directly on your device.",
+    "priority": "0.9",
+    "steps": [
+      "Upload or drop your AVIF image file.",
+      "Choose JPG or PNG output and adjust quality or background fill.",
+      "Inspect the converted preview and click Download."
+    ],
+    "tips": [
+      "Modern Chrome, Edge, Firefox, and Safari decode AVIF images natively on your device.",
+      "Choose PNG output if your AVIF file includes transparency."
+    ],
+    "related": ["smart-converter", "batch-processor", "image-compressor", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Why convert AVIF to JPG?",
+        "a": "Many upload forms, older apps, and editors do not accept AVIF yet, so converting to JPG makes it usable everywhere."
+      },
+      {
+        "q": "What if my browser cannot open an AVIF file?",
+        "a": "Pixlet shows a clear message immediately so you can open the tool in an updated Chrome, Edge, or Safari browser."
+      }
+    ]
+  },
+  "/tools/image-to-pdf": {
+    "path": "/tools/image-to-pdf",
+    "title": "Image to PDF — Combine JPG & PNG to PDF | Pixlet",
+    "description": "Combine multiple JPG or PNG images into one clean PDF with drag-to-reorder pages, A4, Letter, or custom sizes right in your browser.",
+    "h1": "Image to PDF",
+    "breadcrumbLabel": "Image to PDF",
+    "category": "BusinessApplication",
+    "summary": "Turn photos, receipts, and scanned pages into one neat multi-page PDF with page reordering and inline preview.",
+    "priority": "0.95",
+    "steps": [
+      "Upload one or more JPG or PNG images (up to 40 pages).",
+      "Pick A4, Letter, or Custom size and reorder pages using drag or arrow buttons.",
+      "Tap Create & Download PDF, then preview or save again anytime."
+    ],
+    "tips": [
+      "Swipe left on any page row on mobile to remove it quickly with Undo support.",
+      "Check the 25 MB email attachment bar right after building your PDF."
+    ],
+    "related": ["merge-pdf", "pdf-compressor", "split-pdf", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "How many images can I combine into one PDF?",
+        "a": "You can merge up to 40 JPG or PNG images in a single PDF document."
+      },
+      {
+        "q": "Can I change page order before downloading?",
+        "a": "Yes. Drag page rows on desktop or tap the up and down arrow buttons on mobile."
+      }
+    ]
+  },
+  "/tools/pdf-compressor": {
+    "path": "/tools/pdf-compressor",
+    "title": "PDF Compressor — Reduce PDF Size Online | Pixlet",
+    "description": "Inspect PDF page count and shrink PDF file size locally. Choose smaller image pages for scans or repack PDFs while keeping text selectable.",
+    "h1": "PDF Compressor",
+    "breadcrumbLabel": "PDF Compressor",
+    "category": "BusinessApplication",
+    "summary": "Shrink oversized PDFs with real before-and-after byte checks, a 25 MB email fit meter, and an inline PDF preview modal.",
+    "priority": "0.95",
+    "steps": [
+      "Upload an unencrypted PDF file (up to 50 MB).",
+      "Select Smaller file for scanned pages or Keep text selectable.",
+      "Check the real savings, preview the PDF, and click Download PDF."
+    ],
+    "tips": [
+      "Already-compact text PDFs may not shrink further—Pixlet always tells you honestly if output is not smaller.",
+      "Open Advanced settings to lower page resolution or JPG quality for larger scanned PDFs."
+    ],
+    "related": ["merge-pdf", "split-pdf", "image-to-pdf", "image-compressor"],
+    "faqs": [
+      {
+        "q": "Will my text stay selectable after compressing?",
+        "a": "Choose Keep text selectable to preserve searchable text. Smaller file mode converts pages into JPG images."
+      },
+      {
+        "q": "Can I preview the compressed PDF before downloading?",
+        "a": "Yes. Click Preview inside the result card to inspect your compressed PDF inline."
+      }
+    ]
+  },
+  "/tools/merge-pdf": {
+    "path": "/tools/merge-pdf",
+    "title": "Merge PDF — Combine Multiple PDFs Free | Pixlet",
+    "description": "Combine multiple PDF documents into one single file in your exact page order. Fast, private browser merging with inline PDF preview.",
+    "h1": "Merge PDF",
+    "breadcrumbLabel": "Merge PDF",
+    "category": "BusinessApplication",
+    "summary": "Join two or more PDF files into one combined document with reorder controls, total page count, and instant preview.",
+    "priority": "0.95",
+    "steps": [
+      "Upload two or more PDF files (up to 20 files).",
+      "Reorder files with drag or arrow buttons to set your final document order.",
+      "Click Merge & Download PDF to combine and save immediately."
+    ],
+    "tips": [
+      "Merged PDFs keep selectable text, vector graphics, and original page layouts intact.",
+      "After merging, use PDF Compressor if the combined file is above 25 MB for email."
+    ],
+    "related": ["split-pdf", "pdf-compressor", "image-to-pdf", "image-compressor"],
+    "faqs": [
+      {
+        "q": "Does Merge PDF keep text searchable?",
+        "a": "Yes. Pages are copied directly without turning them into images, so text remains selectable."
+      },
+      {
+        "q": "Can I merge password-protected PDFs?",
+        "a": "No. Encrypted or password-protected PDFs must be unlocked before merging."
+      }
+    ]
+  },
+  "/tools/split-pdf": {
+    "path": "/tools/split-pdf",
+    "title": "Split PDF — Extract Specific Pages Free | Pixlet",
+    "description": "Extract selected pages or page ranges like 1-3, 5 from any PDF into a new clean document privately inside your browser.",
+    "h1": "Split PDF",
+    "breadcrumbLabel": "Split PDF",
+    "category": "BusinessApplication",
+    "summary": "Pick exact page numbers or ranges from any PDF and export a brand-new document while preserving original text quality.",
+    "priority": "0.9",
+    "steps": [
+      "Upload an unencrypted PDF to see its total page count.",
+      "Enter the pages you want to extract, such as 1-3, 5.",
+      "Click Extract & Download PDF to preview and save your new file."
+    ],
+    "tips": [
+      "Use quick buttons like First half, Second half, or First page for fast extraction.",
+      "Extracted pages stay searchable and keep exact original dimensions."
+    ],
+    "related": ["merge-pdf", "pdf-compressor", "image-to-pdf", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "How do I write a page range?",
+        "a": "Separate single pages and ranges with commas, for example: 1-3, 5, 8-10."
+      },
+      {
+        "q": "Does splitting change my original PDF?",
+        "a": "No. Your original file stays untouched on your device and Pixlet saves a separate new PDF."
+      }
+    ]
+  },
+  "/tools/age-calculator": {
+    "path": "/tools/age-calculator",
+    "title": "Age Calculator — Exact Years, Months & Days | Pixlet",
+    "description": "Calculate exact age in years, months, and days between any date of birth and cut-off date with accurate leap year handling.",
+    "h1": "Age Calculator",
+    "breadcrumbLabel": "Age Calculator",
+    "category": "UtilitiesApplication",
+    "summary": "Find your exact age in years, months, days, and total days between any two dates with leap-year accuracy.",
+    "priority": "0.9",
+    "steps": [
+      "Enter or pick your Date of birth using the calendar button.",
+      "Adjust the Age as of date if you need age on a specific deadline.",
+      "View your exact years, months, and days immediately."
+    ],
+    "tips": [
+      "Leave Age as of set to today for your current age.",
+      "The calendar handles February 29 leap-year birthdays and varying month lengths accurately."
+    ],
+    "related": ["photo-resizer", "signature-cleaner", "name-date-photo", "image-to-pdf"],
+    "faqs": [
+      {
+        "q": "Does Age Calculator handle leap years correctly?",
+        "a": "Yes. Exact month lengths and February 29 leap days are calculated properly."
+      },
+      {
+        "q": "Can I check my age on a future or past date?",
+        "a": "Yes. Change the Age as of date to compute age on any target date."
+      }
+    ]
+  },
+  "/about": {
+    "path": "/about",
+    "title": "About Pixlet — Private Browser File Utilities",
+    "description": "Learn how Pixlet prepares photos, signatures, converted images, and PDF documents directly on your device without uploads or logins.",
+    "h1": "About Pixlet",
+    "breadcrumbLabel": "About Us",
+    "category": "UtilitiesApplication",
+    "summary": "Pixlet builds straightforward, fast browser utilities that keep every file on your own device.",
+    "priority": "0.6"
+  },
+  "/contact": {
+    "path": "/contact",
+    "title": "Contact Pixlet — Support & Feedback",
+    "description": "Reach the Pixlet team directly by email for bug reports, feature suggestions, or privacy questions.",
+    "h1": "Contact Us",
+    "breadcrumbLabel": "Contact Us",
+    "category": "UtilitiesApplication",
+    "summary": "Questions or bug reports? Email hello@pixlet.app directly.",
+    "priority": "0.6"
+  },
+  "/privacy-policy": {
+    "path": "/privacy-policy",
+    "title": "Privacy Policy — Local Browser Processing | Pixlet",
+    "description": "Read how Pixlet keeps every photo, signature, converted image, and PDF on your device, plus policies on cookies and security.",
+    "h1": "Privacy Policy",
+    "breadcrumbLabel": "Privacy Policy",
+    "category": "UtilitiesApplication",
+    "summary": "Pixlet processes photos, signatures, and PDFs locally inside your browser without uploading files to external servers.",
+    "priority": "0.5"
+  },
+  "/terms": {
+    "path": "/terms",
+    "title": "Terms and Conditions | Pixlet",
+    "description": "Review the terms governing your use of Pixlet browser-based photo, image converter, and PDF preparation tools.",
+    "h1": "Terms and Conditions",
+    "breadcrumbLabel": "Terms and Conditions",
+    "category": "UtilitiesApplication",
+    "summary": "Terms and conditions for using Pixlet browser-based utilities and verifying exported files before submission.",
+    "priority": "0.5"
+  },
+  "/convert/jpg-to-png": {
+    "path": "/convert/jpg-to-png",
+    "title": "JPG to PNG Converter — Smart Online Image Converter | Pixlet",
+    "description": "Convert JPG, PNG, WebP, SVG, and PDF files instantaneously inside your browser with quality controls and before/after comparison.",
+    "h1": "JPG to PNG Converter",
+    "breadcrumbLabel": "JPG to PNG",
+    "category": "MultimediaApplication",
+    "summary": "Unified smart image converter supporting JPG, PNG, WebP, SVG, and PDF output directly on your device.",
+    "priority": "0.95",
+    "steps": [
+      "Upload, drag and drop, or paste your JPG image with Ctrl+V.",
+      "Confirm PNG as the target format (or switch to WebP, SVG, or PDF anytime).",
+      "Inspect the output dimensions and file size, then click Download."
+    ],
+    "tips": [
+      "Choose PNG when you need lossless clarity for sharp text, logos, or graphics before editing.",
+      "Switch to WebP or JPG inside the same workspace if your goal is a smaller file size."
+    ],
+    "related": ["image-compressor", "background-remover", "photo-resizer", "batch-processor"],
+    "faqs": [
+      {
+        "q": "Will converting JPG to PNG lose quality?",
+        "a": "No. PNG uses lossless compression, so no additional visual quality is lost during conversion."
+      },
+      {
+        "q": "Can I convert other formats on this page?",
+        "a": "Yes. Use the output format switcher to export JPG, PNG, WebP, SVG, or PDF in the same tool."
+      },
+      {
+        "q": "Are my images uploaded to a server?",
+        "a": "No. Conversion runs locally in your browser using HTML5 Canvas so your files remain private."
+      }
+    ]
+  },
+  "/convert/png-to-jpg": {
+    "path": "/convert/png-to-jpg",
+    "title": "PNG to JPG Converter — Custom Background Fill | Pixlet",
+    "description": "Convert PNG screenshots and transparent graphics into compact JPG files with custom fill colors in your browser.",
+    "h1": "PNG to JPG Converter",
+    "breadcrumbLabel": "PNG to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Turn large PNG photos and screenshots into compact JPG files with clean background fill control right in your browser.",
+    "priority": "0.95",
+    "steps": [
+      "Upload or paste your PNG file into the converter.",
+      "Select JPG as the output format, pick a background fill color for transparent areas, and adjust quality.",
+      "Compare the reduced file size against the original and click Download JPG."
+    ],
+    "tips": [
+      "White is the cleanest fill color when converting transparent logos or signatures for online forms.",
+      "A quality setting between 80% and 90% delivers major size savings with crisp visual detail."
+    ],
+    "related": ["image-compressor", "batch-processor", "watermark", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "What happens to transparent areas when converting PNG to JPG?",
+        "a": "JPG does not support transparency, so Pixlet fills transparent pixels cleanly with your chosen background color (white by default)."
+      },
+      {
+        "q": "How much smaller is a JPG compared to a PNG?",
+        "a": "Photos and screenshots often shrink by 50% to 80% when exported as JPG at balanced quality."
+      },
+      {
+        "q": "Is PNG to JPG conversion private?",
+        "a": "Yes. Everything is rendered locally on your device without uploading files externally."
+      }
+    ]
+  },
+  "/convert/webp-to-jpg": {
+    "path": "/convert/webp-to-jpg",
+    "title": "WebP to JPG Converter — Free Online | Pixlet",
+    "description": "Convert WebP images to universally compatible JPG, PNG, SVG, or PDF directly inside your browser.",
+    "h1": "WebP to JPG Converter",
+    "breadcrumbLabel": "WebP to JPG",
+    "category": "MultimediaApplication",
+    "summary": "Convert modern WebP downloads into universally supported JPG files that open smoothly in every app, form, and editor.",
+    "priority": "0.9",
+    "steps": [
+      "Drop or browse a WebP image saved from the web.",
+      "Choose JPG (or switch to PNG/PDF) and adjust the quality slider if needed.",
+      "Click Download to save your universally compatible JPG file."
+    ],
+    "tips": [
+      "Convert WebP graphics to PNG instead of JPG if you want to preserve transparent backgrounds.",
+      "Use Batch Processor to convert up to 10 WebP images together into one ZIP archive."
+    ],
+    "related": ["smart-converter", "batch-processor", "image-compressor", "image-to-pdf"],
+    "faqs": [
+      {
+        "q": "Why convert WebP to JPG?",
+        "a": "Some older document portals, print shops, and desktop apps still reject WebP files while accepting JPG everywhere."
+      },
+      {
+        "q": "Does WebP to JPG keep original dimensions?",
+        "a": "Yes. Output pixel width and height match the source WebP unless you change the size settings."
+      }
+    ]
+  },
+  "/convert/jpg-to-webp": {
+    "path": "/convert/jpg-to-webp",
+    "title": "JPG to WebP Converter — Smaller Web Images | Pixlet",
+    "description": "Convert JPG and PNG photos to lightweight WebP files for faster pages and smaller storage.",
+    "h1": "JPG to WebP Converter",
+    "breadcrumbLabel": "JPG to WebP",
+    "category": "MultimediaApplication",
+    "summary": "Shrink JPG and PNG photos into fast-loading WebP images ideal for websites, blogs, and Core Web Vitals.",
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste a JPG or PNG photo.",
+      "Select WebP output and tune the quality slider to balance clarity and weight.",
+      "Check the size savings badge and download your lightweight WebP."
+    ],
+    "tips": [
+      "WebP usually produces 25% to 35% smaller files than equivalent-quality JPG photos.",
+      "Use the Batch Processor when optimizing multiple blog or product images at once."
+    ],
+    "related": ["image-compressor", "batch-processor", "photo-resizer", "watermark"],
+    "faqs": [
+      {
+        "q": "Do modern browsers support WebP images?",
+        "a": "Yes. Chrome, Safari, Edge, Firefox, and mobile browsers all natively support WebP."
+      },
+      {
+        "q": "Can I convert PNG with transparency to WebP?",
+        "a": "Yes. WebP preserves alpha transparency while typically producing much smaller files than PNG."
+      }
+    ]
+  },
+  "/convert/image-to-pdf": {
+    "path": "/convert/image-to-pdf",
+    "title": "Image to PDF Converter — Free Online | Pixlet",
+    "description": "Convert JPG, PNG, WebP, or SVG images into single-page PDF documents instantly inside your browser.",
+    "h1": "Image to PDF Converter",
+    "breadcrumbLabel": "Image to PDF",
+    "category": "MultimediaApplication",
+    "summary": "Convert any JPG, PNG, WebP, or SVG image into a clean PDF document locally inside your browser.",
+    "priority": "0.9",
+    "steps": [
+      "Upload or paste the image you want to turn into a PDF.",
+      "Confirm PDF as the output format and verify the preview.",
+      "Click Download PDF to save your document immediately."
+    ],
+    "tips": [
+      "Need to combine multiple photos into one multi-page PDF? Open the dedicated Image to PDF tool.",
+      "Use Signature Cleaner or Image Filters first if converting photographed paper documents."
+    ],
+    "related": ["image-to-pdf", "merge-pdf", "pdf-compressor", "split-pdf"],
+    "faqs": [
+      {
+        "q": "Can I convert a phone screenshot into a PDF?",
+        "a": "Yes. Upload any PNG or JPG screenshot and export a clean single-page PDF in seconds."
+      },
+      {
+        "q": "Does Pixlet add watermarks to exported PDFs?",
+        "a": "No. Exported PDFs are completely clean with no watermarks or account prompts."
+      }
+    ]
+  },
+  "/convert/svg-to-png": {
+    "path": "/convert/svg-to-png",
+    "title": "SVG to PNG Converter — Crisp Vector Export | Pixlet",
+    "description": "Convert SVG vector logos and icons into sharp PNG, JPG, WebP, or PDF files right in your browser.",
+    "h1": "SVG to PNG Converter",
+    "breadcrumbLabel": "SVG to PNG",
+    "category": "MultimediaApplication",
+    "summary": "Rasterize SVG vector logos, icons, and illustrations into crisp PNG images while preserving sharp edges and transparency.",
+    "priority": "0.9",
+    "steps": [
+      "Upload your SVG vector file from your device.",
+      "Keep PNG selected to preserve transparent backgrounds and crisp edges.",
+      "Preview the rendered output and click Download PNG."
+    ],
+    "tips": [
+      "Need customizable brand marks or UI icons? Browse Pixlet's built-in Logo & Icon Finder.",
+      "Choose JPG with a solid fill color if a platform does not accept transparent PNG uploads."
+    ],
+    "related": ["logo-finder", "watermark", "background-remover", "image-upscaler"],
+    "faqs": [
+      {
+        "q": "Does SVG to PNG preserve transparent backgrounds?",
+        "a": "Yes. Exporting to PNG keeps transparent areas intact around logos and icons."
+      },
+      {
+        "q": "Can I convert SVG directly to JPG or WebP?",
+        "a": "Yes. Switch the output format inside the converter to export JPG, WebP, or PDF too."
+      }
+    ]
+  },
+  "/tools/watermark": {
+    "path": "/tools/watermark",
+    "title": "Watermark Tool — Add Text or Logo Watermark | Pixlet",
+    "description": "Add customizable text or PNG/SVG logo watermarks with opacity, rotation, and 9-grid or tiled positioning privately in your browser.",
+    "h1": "Watermark Tool",
+    "breadcrumbLabel": "Watermark Tool",
+    "category": "MultimediaApplication",
+    "summary": "Protect photos and brand graphics with custom text or PNG/SVG logo watermarks, full opacity control, rotation, and instant placement presets.",
+    "priority": "0.9",
+    "steps": [
+      "Upload your base photo, screenshot, or product image.",
+      "Switch between Text or Logo mode, then tune opacity, scale, angle, and 9-grid or tiled position.",
+      "Preview the watermark live and click Download to save the protected image."
+    ],
+    "tips": [
+      "Lower opacity to 25%–40% for subtle brand protection that never hides the main subject.",
+      "Use tiled diagonal text watermarks when sharing proofs, drafts, or portfolio previews."
+    ],
+    "related": ["logo-finder", "batch-processor", "smart-converter", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Can I use my own transparent PNG or SVG logo as a watermark?",
+        "a": "Yes. Select Logo mode to upload any PNG or SVG logo and resize or position it anywhere."
+      },
+      {
+        "q": "Are my watermarked photos uploaded anywhere?",
+        "a": "No. Both the base image and watermark logo are composited locally on your device."
+      },
+      {
+        "q": "Can I tile a watermark across the entire image?",
+        "a": "Yes. Enable tiled placement to repeat your watermark cleanly at your preferred rotation angle."
+      }
+    ]
+  },
+  "/tools/batch-processor": {
+    "path": "/tools/batch-processor",
+    "title": "Batch Image Processor — Convert & Zip 10 Images | Pixlet",
+    "description": "Upload up to 10 images at once, convert, resize, or compress together, and download them in one clean ZIP archive.",
+    "h1": "Batch Image Processor",
+    "breadcrumbLabel": "Batch Processor",
+    "category": "MultimediaApplication",
+    "summary": "Process up to 10 images simultaneously — convert formats, resize dimensions, or compress quality — and download everything in a single ZIP file.",
+    "priority": "0.92",
+    "steps": [
+      "Drop or select up to 10 JPG, PNG, WebP, or AVIF images together.",
+      "Choose your shared output format (JPG, PNG, or WebP), max width, and quality setting.",
+      "Run batch processing and download all finished files in one clean .ZIP archive."
+    ],
+    "tips": [
+      "Setting a max width such as 1600 px dramatically reduces total archive size for web galleries.",
+      "Convert mixed PNG and JPG folders to WebP in one click for faster site performance."
+    ],
+    "related": ["image-compressor", "smart-converter", "photo-resizer", "watermark"],
+    "faqs": [
+      {
+        "q": "How many images can I process at once?",
+        "a": "You can process up to 10 images per batch and export all results inside one ZIP file."
+      },
+      {
+        "q": "Will batch processing preserve clear filenames?",
+        "a": "Yes. Output files keep their original base names with updated extensions matching the chosen format."
+      },
+      {
+        "q": "Do my batch images leave my computer?",
+        "a": "No. Pixlet builds the resized images and ZIP archive locally inside your browser using JSZip."
+      }
+    ]
+  },
+  "/tools/logo-finder": {
+    "path": "/tools/logo-finder",
+    "title": "Logo & Icon Finder — Customize SVG & PNG Assets | Pixlet",
+    "description": "Search clean vector brand marks and UI icons, customize colors, stroke, and padding, and download SVG or PNG assets.",
+    "h1": "Logo & Icon Finder",
+    "breadcrumbLabel": "Logo & Icon Finder",
+    "category": "DesignApplication",
+    "summary": "Browse crisp vector brand marks and UI icons, customize colors, stroke width, background shape, and padding, and export SVG or high-res PNG.",
+    "priority": "0.92",
+    "steps": [
+      "Search by name or filter categories to find the brand mark or UI icon you need.",
+      "Customize icon color, background fill, corner radius, stroke weight, and export size.",
+      "Copy raw SVG code directly or download clean SVG and PNG files."
+    ],
+    "tips": [
+      "Export SVG for websites, Figma, or print so icons remain razor sharp at any size.",
+      "Use PNG export at 512 px or higher for social profiles, slides, or watermark overlays."
+    ],
+    "related": ["watermark", "smart-converter", "background-remover", "photo-resizer"],
+    "faqs": [
+      {
+        "q": "Can I change the color of any icon before downloading?",
+        "a": "Yes. Pick custom foreground and background colors live before exporting SVG or PNG."
+      },
+      {
+        "q": "What formats can I export from Logo & Icon Finder?",
+        "a": "You can copy raw SVG markup, download a standalone .SVG file, or export a crisp transparent .PNG."
+      },
+      {
+        "q": "Do I need an account to download assets?",
+        "a": "No. Search, customize, and download icons immediately without signing up."
+      }
+    ]
+  },
+  "/tools/background-remover": {
+    "path": "/tools/background-remover",
+    "title": "AI Background Remover — Transparent & Solid PNG | Pixlet",
+    "description": "Remove photo backgrounds into transparent PNG cutouts or replace with solid colors using smart edge detection in your browser.",
+    "h1": "Background Remover",
+    "breadcrumbLabel": "Background Remover",
+    "category": "MultimediaApplication",
+    "summary": "Erase plain and studio backgrounds automatically with smart edge-flood detection, then export transparent PNG cutouts or clean solid-color backdrops.",
+    "priority": "0.95",
+    "steps": [
+      "Upload or paste a portrait, product shot, signature, or logo photo.",
+      "Adjust sensitivity and edge softness, and choose transparent or a solid backdrop color.",
+      "Inspect the cutout over the checkerboard preview and click Download PNG."
+    ],
+    "tips": [
+      "Photos with clear contrast between subject and backdrop produce the cleanest automatic cutouts.",
+      "Choose a solid white fill when preparing product thumbnails or ID-style headshots."
+    ],
+    "related": ["image-upscaler", "photo-resizer", "signature-cleaner", "smart-converter"],
+    "faqs": [
+      {
+        "q": "Does Background Remover run locally in my browser?",
+        "a": "Yes. Edge-flood cutout processing runs directly on your device without sending images to external servers."
+      },
+      {
+        "q": "Can I replace the removed background with white or another color?",
+        "a": "Yes. Keep Transparent selected for PNG cutouts, or pick any solid background color before downloading."
+      },
+      {
+        "q": "How do I refine rough edges around my subject?",
+        "a": "Raise or lower the color tolerance and edge feathering sliders while watching the live checkerboard preview."
+      }
+    ]
+  },
+  "/tools/image-upscaler": {
+    "path": "/tools/image-upscaler",
+    "title": "AI Image Upscaler & Enhancer — 2× to 4× Sharpen | Pixlet",
+    "description": "Enlarge photos 2× to 4× with progressive scaling, unsharp-mask sharpening, noise smoothing, and contrast enhancement.",
+    "h1": "Image Upscaler & Enhancer",
+    "breadcrumbLabel": "Image Upscaler",
+    "category": "MultimediaApplication",
+    "summary": "Enlarge low-resolution photos, graphics, and thumbnails 2× to 4× with progressive scaling, unsharp-mask sharpening, and clean contrast tuning.",
+    "priority": "0.95",
+    "steps": [
+      "Upload or paste a small or soft JPG, PNG, or WebP image.",
+      "Pick a 2×, 3×, or 4× scale factor and tune sharpening, denoise, and contrast sliders.",
+      "Compare before/after sharpness side-by-side and download the enlarged result."
+    ],
+    "tips": [
+      "Use 2× scaling with moderate sharpening for the cleanest natural result on portraits.",
+      "Slight noise smoothing helps remove JPEG blockiness before sharpening older photos."
+    ],
+    "related": ["background-remover", "image-compressor", "photo-resizer", "image-filters"],
+    "faqs": [
+      {
+        "q": "How much can I enlarge an image?",
+        "a": "Pixlet supports 2×, 3×, and 4× progressive upscaling with built-in safety bounds for smooth browser performance."
+      },
+      {
+        "q": "Will upscaling make blurry text sharper?",
+        "a": "Yes. Unsharp-mask sharpening and contrast enhancement visibly crisp up edges, screenshots, and soft photos."
+      },
+      {
+        "q": "Are enhanced photos kept private?",
+        "a": "Yes. All pixel scaling and sharpening run inside your browser without uploading your image."
+      }
+    ]
+  },
+  "/tools/image-to-text": {
+    "path": "/tools/image-to-text",
+    "title": "Image to Text (OCR) — Copy Text from Photos | Pixlet",
+    "description": "Extract copyable text from screenshots and scanned documents in English, Gujarati, and Hindi directly inside your browser.",
+    "h1": "Image to Text (OCR)",
+    "breadcrumbLabel": "Image to Text",
+    "category": "UtilitiesApplication",
+    "summary": "Recognize and extract editable text from screenshots, receipts, forms, and scanned pages in English, Gujarati, and Hindi right in your browser.",
+    "priority": "0.95",
+    "steps": [
+      "Upload, drop, or paste a screenshot or document photo.",
+      "Choose the text language (English, Gujarati, or Hindi) and click Extract Text.",
+      "Edit if needed, copy to clipboard in one tap, or download as a .txt file."
+    ],
+    "tips": [
+      "Straight, well-lit screenshots and high-contrast scans give the highest recognition accuracy.",
+      "Use Rotate & Flip or Image Filters first if a scanned page is sideways or dim."
+    ],
+    "related": ["image-filters", "rotate-image", "pdf-compressor", "image-upscaler"],
+    "faqs": [
+      {
+        "q": "Which languages does Image to Text OCR support?",
+        "a": "Pixlet supports English, Gujarati, and Hindi text extraction directly inside your browser."
+      },
+      {
+        "q": "Do my scanned documents get uploaded to a server?",
+        "a": "No. Recognition runs via Tesseract WebAssembly directly inside your browser session."
+      },
+      {
+        "q": "Can I download the extracted text?",
+        "a": "Yes. Copy the recognized text to your clipboard or download it cleanly as a plain .txt file."
+      }
+    ]
+  }
+}
