@@ -45,9 +45,9 @@ export const siteConfig = {
     },
   },
   seo: {
-    defaultTitle: 'Raybeans — Free Image Converter, AI Photo Studio & Brand Assets',
+    defaultTitle: 'Free Image & PDF Tools: Compress, Resize, JPG to PDF | Raybeans',
     defaultDescription:
-      'Convert, compress, resize, crop, watermark, batch process images, remove backgrounds, upscale photos, extract text with OCR, and download SVG logos in your browser.',
+      'Compress and resize photos, turn JPG into PDF, and merge or split PDFs free in your browser.',
     ogImage: '/og-image.jpg',
     twitterCard: 'summary_large_image' as const,
   },

@@ -45,15 +45,33 @@ async function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality: nu
   });
 }
 
-export function ImageCompressor() {
+export interface ImageCompressorProps {
+  defaultFormat?: OutputFormat;
+  defaultTargetKb?: string;
+  title?: string;
+  breadcrumbLabel?: string;
+  description?: string;
+  shortAnswer?: string;
+  seoSlug?: string;
+}
+
+export function ImageCompressor({
+  defaultFormat = 'jpeg',
+  defaultTargetKb = '',
+  title = 'Image Compressor',
+  breadcrumbLabel = 'Image Compressor',
+  description = 'Shrink JPG, PNG, WebP, or AVIF photos into smaller KB sizes right on your device.',
+  shortAnswer,
+  seoSlug,
+}: ImageCompressorProps = {}) {
   const [file, setFile] = useState<File | null>(null);
   const [imageEl, setImageEl] = useState<HTMLImageElement | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [format, setFormat] = useState<OutputFormat>('jpeg');
+  const [format, setFormat] = useState<OutputFormat>(defaultFormat);
   const [quality, setQuality] = useState(0.75);
-  const [targetKb, setTargetKb] = useState('');
+  const [targetKb, setTargetKb] = useState(defaultTargetKb);
   const [maxWidth, setMaxWidth] = useState<number>(0); // 0 = original width
 
   const [output, setOutput] = useState<CompressedImageOutput | null>(null);
@@ -206,9 +224,11 @@ export function ImageCompressor() {
 
   return (
     <ToolLayout
-      breadcrumbLabel="Image Compressor"
-      title="Image Compressor"
-      description="Shrink JPG, PNG, WebP, or AVIF photos into smaller KB sizes right on your device."
+      breadcrumbLabel={breadcrumbLabel}
+      title={title}
+      description={description}
+      shortAnswer={shortAnswer}
+      seoSlug={seoSlug}
     >
       {error && <ErrorMessage message={error} />}
 

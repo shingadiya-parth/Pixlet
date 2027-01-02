@@ -163,7 +163,7 @@ export function Home() {
       <section className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className={`space-y-5 ${ADS_ENABLED ? 'lg:col-span-7' : 'lg:col-span-10'}`}>
           <h1 className="text-[34px] sm:text-[46px] lg:text-[52px] font-bold leading-[1.07] tracking-tight text-[var(--color-text)]">
-            All-in-one image, AI &amp; brand studio in your browser
+            Free Image and PDF Tools
           </h1>
           <p className="max-w-xl text-[16px] sm:text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
             Raybeans brings together fast image conversion, exact KB compression, resizing, watermarking, batch ZIP exports, client-side AI editing, PDF utilities, and customizable SVG logos — with every file processed locally on your device.

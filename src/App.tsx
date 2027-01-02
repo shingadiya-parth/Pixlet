@@ -7,15 +7,13 @@ import { ToastProvider } from './components/Toast';
 import { SearchProvider } from './context/SearchContext';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 import { Home } from './pages/Home';
+import { SEO_TOOLS } from './data/seoTools';
 
+const SeoToolPage = lazy(() =>
+  import('./components/SeoToolPage').then((m) => ({ default: m.SeoToolPage }))
+);
 const SmartConverter = lazy(() =>
   import('./pages/SmartConverter').then((m) => ({ default: m.SmartConverter }))
-);
-const PhotoResizer = lazy(() =>
-  import('./pages/PhotoResizer').then((m) => ({ default: m.PhotoResizer }))
-);
-const ImageCompressor = lazy(() =>
-  import('./pages/ImageCompressor').then((m) => ({ default: m.ImageCompressor }))
 );
 const ImageCropper = lazy(() =>
   import('./pages/ImageCropper').then((m) => ({ default: m.ImageCropper }))
@@ -49,9 +47,6 @@ const SignatureCleaner = lazy(() =>
 );
 const NameDatePhoto = lazy(() =>
   import('./pages/NameDatePhoto').then((m) => ({ default: m.NameDatePhoto }))
-);
-const ImageToPdf = lazy(() =>
-  import('./pages/ImageToPdf').then((m) => ({ default: m.ImageToPdf }))
 );
 const PdfCompressor = lazy(() =>
   import('./pages/PdfCompressor').then((m) => ({ default: m.PdfCompressor }))
@@ -121,8 +116,18 @@ export default function App() {
                   <Routes>
                     <Route path="/" element={<Home />} />
 
-                    {/* Dynamic Smart Converter routes (unified reusable component) */}
+                    {/* Programmatic SEO tool pages (single reusable template driven by src/data/seoTools.ts) */}
+                    {SEO_TOOLS.map((tool) => (
+                      <Route
+                        key={tool.slug}
+                        path={tool.slug}
+                        element={<SeoToolPage slug={tool.slug} />}
+                      />
+                    ))}
+
+                    {/* Dynamic Smart Converter routes (fallback for other pairs) */}
                     <Route path="/convert" element={<Navigate to="/convert/jpg-to-png" replace />} />
+                    <Route path="/convert/image-to-pdf" element={<Navigate to="/tools/image-to-pdf" replace />} />
                     <Route path="/convert/:pair" element={<SmartConverter />} />
 
                     {/* Backward-compatible redirects from legacy individual converter routes */}
@@ -133,8 +138,6 @@ export default function App() {
                     <Route path="/tools/avif-to-jpg" element={<Navigate to="/convert/avif-to-jpg" replace />} />
 
                     {/* Core Image & Batch Tools */}
-                    <Route path="/tools/photo-resizer" element={<PhotoResizer />} />
-                    <Route path="/tools/image-compressor" element={<ImageCompressor />} />
                     <Route path="/tools/watermark" element={<WatermarkTool />} />
                     <Route path="/tools/batch-processor" element={<BatchProcessor />} />
                     <Route path="/tools/image-cropper" element={<ImageCropper />} />
@@ -152,7 +155,6 @@ export default function App() {
                     <Route path="/tools/logo-finder" element={<LogoFinder />} />
 
                     {/* PDF Tools */}
-                    <Route path="/tools/image-to-pdf" element={<ImageToPdf />} />
                     <Route path="/tools/pdf-compressor" element={<PdfCompressor />} />
                     <Route path="/tools/merge-pdf" element={<MergePdf />} />
                     <Route path="/tools/split-pdf" element={<SplitPdf />} />

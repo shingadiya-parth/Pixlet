@@ -1,4 +1,5 @@
 import seoRoutesData from '../data/seoRoutes.json';
+import { SEO_TOOLS } from '../data/seoTools';
 import { siteConfig } from '../config/site';
 
 export interface RouteFaqItem {
@@ -14,16 +15,41 @@ export interface ExtendedRouteMeta {
   breadcrumbLabel: string;
   category?: string;
   summary?: string;
+  shortAnswer?: string;
   priority?: string;
   steps?: string[];
   tips?: string[];
   related?: string[];
+  relatedSlugs?: string[];
   faqs?: RouteFaqItem[];
   isNotFound?: boolean;
+  redirectOnly?: boolean;
 }
 
-export const ROUTE_META: Record<string, ExtendedRouteMeta> =
-  seoRoutesData as Record<string, ExtendedRouteMeta>;
+const seoToolMetaMap: Record<string, ExtendedRouteMeta> = Object.fromEntries(
+  SEO_TOOLS.map((tool) => [
+    tool.slug,
+    {
+      path: tool.slug,
+      title: tool.seoTitle,
+      description: tool.metaDescription,
+      h1: tool.h1,
+      breadcrumbLabel: tool.breadcrumbLabel,
+      category: tool.category,
+      summary: tool.shortAnswer,
+      shortAnswer: tool.shortAnswer,
+      priority: tool.priority,
+      steps: tool.steps,
+      relatedSlugs: tool.relatedSlugs,
+      faqs: tool.faqs,
+    },
+  ])
+);
+
+export const ROUTE_META: Record<string, ExtendedRouteMeta> = {
+  ...(seoRoutesData as Record<string, ExtendedRouteMeta>),
+  ...seoToolMetaMap,
+};
 
 export function getCanonicalUrl(path: string): string {
   const cleanPath = path === '/' ? '/' : path.replace(/\/+$/, '');

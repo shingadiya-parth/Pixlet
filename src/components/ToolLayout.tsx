@@ -32,6 +32,8 @@ interface ToolLayoutProps {
   breadcrumbLabel: string;
   title: string;
   description: string;
+  shortAnswer?: string;
+  seoSlug?: string;
   isAi?: boolean;
   children: React.ReactNode;
 }
@@ -40,6 +42,8 @@ export function ToolLayout({
   breadcrumbLabel,
   title,
   description,
+  shortAnswer,
+  seoSlug,
   isAi = false,
   children,
 }: ToolLayoutProps) {
@@ -114,8 +118,8 @@ export function ToolLayout({
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[14px] sm:text-[15px] text-[var(--color-text-secondary)]">
-                {description}
+              <p className="mt-1.5 text-[14px] sm:text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+                {shortAnswer ?? description}
               </p>
             </header>
 
@@ -124,7 +128,7 @@ export function ToolLayout({
             {/* Post-result ad space shown ONLY after processing finishes, safely below tool card */}
             {hasResult && <AdSlot position="after-result" className="mt-5 sm:mt-6" />}
 
-            <ToolSeoContent pathname={pathname} />
+            <ToolSeoContent pathname={seoSlug ?? pathname} />
 
             <AdSlot position="below-tool-results" className="mt-6 sm:mt-8" />
           </div>

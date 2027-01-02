@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { SEO_TOOLS } from '../src/data/seoTools.ts';
 
 const distDir = path.resolve(process.cwd(), 'dist');
+const publicDir = path.resolve(process.cwd(), 'public');
 const templatePath = path.join(distDir, 'index.html');
 const seoJsonPath = path.resolve(process.cwd(), 'src', 'data', 'seoRoutes.json');
 
@@ -11,7 +13,7 @@ if (!fs.existsSync(templatePath)) {
 }
 
 const template = fs.readFileSync(templatePath, 'utf8');
-const seoRoutes = JSON.parse(fs.readFileSync(seoJsonPath, 'utf8'));
+const rawSeoRoutes = JSON.parse(fs.readFileSync(seoJsonPath, 'utf8'));
 const SITE_URL = 'https://raybeans.co.in';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -68,7 +70,26 @@ function buildJsonLd(route, canonical) {
   };
 }
 
-const routes = Object.values(seoRoutes).filter((r) => !r.redirectOnly);
+// Merge single-source-of-truth programmatic SEO routes over seoRoutes.json
+const mergedMap = { ...rawSeoRoutes };
+for (const tool of SEO_TOOLS) {
+  mergedMap[tool.slug] = {
+    path: tool.slug,
+    title: tool.seoTitle,
+    description: tool.metaDescription,
+    h1: tool.h1,
+    breadcrumbLabel: tool.breadcrumbLabel,
+    category: tool.category,
+    summary: tool.shortAnswer,
+    shortAnswer: tool.shortAnswer,
+    priority: tool.priority,
+    steps: tool.steps,
+    relatedSlugs: tool.relatedSlugs,
+    faqs: tool.faqs,
+  };
+}
+
+const routes = Object.values(mergedMap).filter((r) => !r.redirectOnly);
 const allToolLinksHtml = routes
   .filter((r) => r.path.startsWith('/tools/') || r.path.startsWith('/convert/'))
   .map((r) => `<a href="${escapeHtml(r.path)}">${escapeHtml(r.breadcrumbLabel)}</a>`)
@@ -129,9 +150,22 @@ for (const route of routes) {
           .join('')}`
       : '';
 
+  const relatedHtml =
+    Array.isArray(route.relatedSlugs) && route.relatedSlugs.length > 0
+      ? `<h2>Related tools</h2><ul>${route.relatedSlugs
+          .map((slug) => {
+            const target = mergedMap[slug];
+            if (!target || target.redirectOnly) return '';
+            return `<li><a href="${escapeHtml(slug)}">${escapeHtml(target.breadcrumbLabel)}</a></li>`;
+          })
+          .filter(Boolean)
+          .join('')}</ul>`
+      : '';
+
+  // Static HTML follows exact template order: H1 -> short answer -> steps -> FAQs -> related links
   const staticContent = `<main style="max-width:780px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${escapeHtml(
     route.h1
-  )}</h1><p>${escapeHtml(route.summary || route.description)}</p>${stepsHtml}${faqHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Raybeans Home</a> · ${allToolLinksHtml}</nav></main>`;
+  )}</h1><p>${escapeHtml(route.shortAnswer || route.summary || route.description)}</p>${stepsHtml}${faqHtml}${relatedHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Raybeans Home</a> · ${allToolLinksHtml}</nav></main>`;
 
   html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
 
@@ -141,7 +175,7 @@ for (const route of routes) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
-// Keep dist/sitemap.xml strictly synced with seoRoutes.json
+// Generate sitemap.xml strictly from real non-redirect routes (sync both dist/ and public/)
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
@@ -156,8 +190,9 @@ ${routes
 </urlset>
 `;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
-// Emit a clean static 404.html with noindex, nofollow for hosts that serve it directly
+// Emit a clean static 404.html with noindex, nofollow so Cloudflare Pages serves a real HTTP 404
 let notFoundHtml = template;
 notFoundHtml = notFoundHtml.replace(/<title>.*?<\/title>/s, '<title>Page Not Found | Raybeans</title>');
 notFoundHtml = notFoundHtml.replace(
@@ -174,4 +209,6 @@ notFoundHtml = notFoundHtml.replace(
 );
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
-console.log(`Prerendered ${routes.length} canonical routes, 404.html, and dist/sitemap.xml.`);
+console.log(
+  `Prerendered ${routes.length} canonical routes (${SEO_TOOLS.length} from seoTools.ts), 404.html, and synced dist/ + public/ sitemap.xml.`
+);

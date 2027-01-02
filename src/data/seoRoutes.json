@@ -1,9 +1,9 @@
 {
   "/": {
     "path": "/",
-    "title": "Raybeans — Free Image Converter, AI Photo Studio & Brand Assets",
-    "description": "Convert, compress, resize, crop, watermark, batch process images, remove backgrounds, upscale photos, extract text with OCR, and download SVG logos in your browser.",
-    "h1": "Every image, AI, and brand tool in one fast workspace",
+    "title": "Free Image & PDF Tools: Compress, Resize, JPG to PDF | Raybeans",
+    "description": "Compress and resize photos, turn JPG into PDF, and merge or split PDFs free in your browser.",
+    "h1": "Free Image and PDF Tools",
     "breadcrumbLabel": "Home",
     "category": "UtilitiesApplication",
     "summary": "Fast, private browser-based image converter, compressor, resizer, AI tools, batch ZIP processor, and SVG logo finder.",
@@ -40,6 +40,44 @@
       {
         "q": "Are the built-in presets official sizes?",
         "a": "No. They are sample starting dimensions you can edit to match any exact requirement."
+      }
+    ]
+  },
+  "/tools/resize-image-to-20kb": {
+    "path": "/tools/resize-image-to-20kb",
+    "title": "Resize Image to 20KB Online Free | Raybeans",
+    "description": "Resize and compress image to 20KB free in your browser. Compress JPEG to 20KB with custom pixel size, live preview, and no uploads.",
+    "h1": "Resize Image to 20KB",
+    "breadcrumbLabel": "Resize Image to 20KB",
+    "category": "MultimediaApplication",
+    "summary": "Use Raybeans to resize or compress image to 20KB directly inside your browser. The Max KB limit starts preset to 20 KB so you can compress JPEG to 20KB, adjust width and height, crop cleanly, and verify the exact KB size before downloading.",
+    "priority": "0.95",
+    "steps": [
+      "Upload a JPG, JPEG, or PNG photo (up to 25 MB) using the uploader above.",
+      "Keep Max KB set to 20 (already pre-filled) and adjust width, height, or crop framing by dragging the preview.",
+      "Check the verified output size in KB, optionally open Compare to inspect clarity, then tap Download JPG."
+    ],
+    "tips": [
+      "If the output stays above 20 KB even at the lowest JPG quality, lower the pixel width and height or crop tighter.",
+      "Set Min KB inside Advanced settings only when a form requires a minimum file size below 20 KB."
+    ],
+    "related": ["photo-resizer", "image-compressor", "signature-cleaner", "name-date-photo"],
+    "faqs": [
+      {
+        "q": "How do I compress image to 20KB without losing clarity?",
+        "a": "Upload your JPG or PNG photo and leave Max KB set to 20. Raybeans automatically searches for the highest JPG quality (up to 99%, or down to 5% if needed) that fits at or under 20 KB for your chosen pixel size."
+      },
+      {
+        "q": "What if I cannot compress JPEG to 20KB at my current dimensions?",
+        "a": "Large or highly detailed photos may stay above 20 KB even at low JPG quality. When that happens, Raybeans shows a Check KB notice—reduce the width and height (in px or cm) or zoom in to crop out busy edges."
+      },
+      {
+        "q": "Which input formats are supported and what format is downloaded?",
+        "a": "You can upload JPG, JPEG, or PNG files up to 25 MB. Output is exported as a verified JPG file matching your exact pixel dimensions, and the actual KB size is displayed before you download."
+      },
+      {
+        "q": "Are my photos uploaded to a server when resizing to 20 KB?",
+        "a": "No. Resizing, cropping, and JPG compression run directly in your browser using HTML5 Canvas, so your images never leave your device."
       }
     ]
   },
@@ -414,7 +452,7 @@
   },
   "/tools/image-to-pdf": {
     "path": "/tools/image-to-pdf",
-    "title": "Image to PDF — Combine JPG & PNG to PDF | Raybeans",
+    "title": "JPG to PDF: Combine Images into One PDF Free | Raybeans",
     "description": "Combine multiple JPG or PNG images into one clean PDF with drag-to-reorder pages, A4, Letter, or custom sizes right in your browser.",
     "h1": "Image to PDF",
     "breadcrumbLabel": "Image to PDF",
@@ -439,6 +477,22 @@
       {
         "q": "Can I change page order before downloading?",
         "a": "Yes. Drag page rows on desktop or tap the up and down arrow buttons on mobile."
+      },
+      {
+        "q": "Can I use this JPG to PDF tool on my phone?",
+        "a": "Yes. It runs directly in mobile browsers with no app install. You can reorder pages with the up and down arrow buttons, swipe left on a row to remove it (with Undo), preview the PDF, and download it straight to your device."
+      },
+      {
+        "q": "Are my images uploaded to a server?",
+        "a": "No. Your images stay on your device—the PDF is built locally in your browser using pdf-lib, and temporary previews are cleared when you remove items or close the page."
+      },
+      {
+        "q": "Which page sizes and layout options are supported?",
+        "a": "Choose A4 (default), Letter, or a custom size from 40 to 1000 mm wide and tall. Under Advanced settings, you can also pick Portrait or Landscape orientation, set margins from 0 to 35 mm (default 10 mm), and toggle Fit image cleanly to page."
+      },
+      {
+        "q": "Does converting images to PDF reduce image quality?",
+        "a": "No. Your original JPG and PNG bytes are embedded directly into the PDF without re-encoding or extra compression. Images are only scaled to fit within the page area and margins when needed."
       }
     ]
   },
@@ -738,6 +792,7 @@
     "breadcrumbLabel": "Image to PDF",
     "category": "MultimediaApplication",
     "summary": "Convert any JPG, PNG, WebP, or SVG image into a clean PDF document locally inside your browser.",
+    "redirectOnly": true,
     "priority": "0.9",
     "steps": [
       "Upload or paste the image you want to turn into a PDF.",

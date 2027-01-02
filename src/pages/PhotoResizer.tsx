@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   IconLock,
   IconLockOpen,
@@ -29,29 +29,64 @@ import {
 } from '../utils/imageProcessor';
 import { cmToPx, pxToCm } from '../services/imageProcessor';
 
-export function PhotoResizer() {
+export interface PhotoResizerProps {
+  defaultMaxKb?: string;
+  defaultPresetId?: string;
+  defaultWidth?: number;
+  defaultHeight?: number;
+  title?: string;
+  breadcrumbLabel?: string;
+  description?: string;
+  shortAnswer?: string;
+  seoSlug?: string;
+  quickLink?: { to: string; label: string };
+}
+
+export function PhotoResizer({
+  defaultMaxKb = '50',
+  defaultPresetId,
+  defaultWidth,
+  defaultHeight,
+  title = 'Photo Resizer',
+  breadcrumbLabel = 'Photo Resizer',
+  description = 'Resize and crop photos to exact pixels and file size.',
+  shortAnswer,
+  seoSlug,
+  quickLink,
+}: PhotoResizerProps = {}) {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
   const consumedInitialFileRef = useRef(false);
-  const initialPreset = getPresetById(searchParams.get('preset'));
+  const queryPreset = getPresetById(searchParams.get('preset'));
+  const propPreset = defaultPresetId ? getPresetById(defaultPresetId) : undefined;
+  const initialPreset = queryPreset ?? propPreset;
 
   const [file, setFile] = useState<File | null>(null);
   const [imageEl, setImageEl] = useState<HTMLImageElement | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [width, setWidth] = useState<number>(
-    initialPreset?.category === 'photo' ? initialPreset.width : 413
-  );
-  const [height, setHeight] = useState<number>(
-    initialPreset?.category === 'photo' ? initialPreset.height : 531
-  );
-  const [activePresetId, setActivePresetId] = useState<string | null>(
-    initialPreset?.category === 'photo' ? initialPreset.id : 'passport-portrait'
-  );
+  const resolvedW =
+    initialPreset?.category === 'photo'
+      ? initialPreset.width
+      : defaultWidth ?? 413;
+  const resolvedH =
+    initialPreset?.category === 'photo'
+      ? initialPreset.height
+      : defaultHeight ?? 531;
+  const resolvedPresetId =
+    initialPreset?.category === 'photo'
+      ? initialPreset.id
+      : defaultWidth && defaultHeight
+      ? null
+      : 'passport-portrait';
+
+  const [width, setWidth] = useState<number>(resolvedW);
+  const [height, setHeight] = useState<number>(resolvedH);
+  const [activePresetId, setActivePresetId] = useState<string | null>(resolvedPresetId);
   const [lockAspect, setLockAspect] = useState(false);
-  const [aspectRatio, setAspectRatio] = useState(413 / 531);
+  const [aspectRatio, setAspectRatio] = useState(resolvedW / resolvedH);
   const [dimUnit, setDimUnit] = useState<'px' | 'cm'>('px');
 
   const [zoom, setZoom] = useState(1);
@@ -62,7 +97,7 @@ export function PhotoResizer() {
   const [dragCommit, setDragCommit] = useState(0);
 
   const [minKb, setMinKb] = useState<string>('');
-  const [maxKb, setMaxKb] = useState<string>('50');
+  const [maxKb, setMaxKb] = useState<string>(defaultMaxKb);
   const [quality, setQuality] = useState(0.88);
   const [autoFitKb, setAutoFitKb] = useState(true);
 
@@ -326,9 +361,11 @@ export function PhotoResizer() {
 
   return (
     <ToolLayout
-      breadcrumbLabel="Photo Resizer"
-      title="Photo Resizer"
-      description="Resize and crop photos to exact pixels and file size."
+      breadcrumbLabel={breadcrumbLabel}
+      title={title}
+      description={description}
+      shortAnswer={shortAnswer}
+      seoSlug={seoSlug}
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <OriginMenu
@@ -352,6 +389,14 @@ export function PhotoResizer() {
         <span className="text-[12px] text-[var(--color-text-secondary)]">
           Sample sizes, not official.
         </span>
+        {quickLink && (
+          <Link
+            to={quickLink.to}
+            className="text-[12px] font-semibold text-[var(--color-primary)] hover:underline sm:ml-auto whitespace-nowrap"
+          >
+            {quickLink.label}
+          </Link>
+        )}
       </div>
 
       {error && <ErrorMessage message={error} />}
@@ -556,7 +601,7 @@ export function PhotoResizer() {
                   type="number"
                   min={1}
                   max={10000}
-                  placeholder="50"
+                  placeholder={defaultMaxKb}
                   value={maxKb}
                   onChange={(e) => setMaxKb(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 py-2 font-mono-spec text-sm text-[var(--color-text)]"

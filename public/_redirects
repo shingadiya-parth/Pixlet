@@ -1,1 +1,6 @@
-/* /index.html 200
+/convert/image-to-pdf /tools/image-to-pdf 301
+/tools/jpg-to-png /convert/jpg-to-png 301
+/tools/png-to-jpg /convert/png-to-jpg 301
+/tools/webp-to-jpg /convert/webp-to-jpg 301
+/tools/image-to-webp /convert/jpg-to-webp 301
+/tools/avif-to-jpg /convert/avif-to-jpg 301

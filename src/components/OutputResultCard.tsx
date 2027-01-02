@@ -53,7 +53,7 @@ const QUICK_CONVERT_LINKS: Array<{ format: 'jpeg' | 'png' | 'webp' | 'pdf'; labe
   { format: 'jpeg', label: 'JPG', to: '/convert/png-to-jpg' },
   { format: 'png', label: 'PNG', to: '/convert/jpg-to-png' },
   { format: 'webp', label: 'WebP', to: '/convert/jpg-to-webp' },
-  { format: 'pdf', label: 'PDF', to: '/convert/image-to-pdf' },
+  { format: 'pdf', label: 'PDF', to: '/tools/image-to-pdf' },
 ];
 
 /**

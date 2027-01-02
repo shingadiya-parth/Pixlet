@@ -29,7 +29,21 @@ import {
   type PdfImageItem,
 } from '../utils/pdfTools';
 
-export function ImageToPdf() {
+export interface ImageToPdfProps {
+  title?: string;
+  breadcrumbLabel?: string;
+  description?: string;
+  shortAnswer?: string;
+  seoSlug?: string;
+}
+
+export function ImageToPdf({
+  title = 'Image to PDF',
+  breadcrumbLabel = 'Image to PDF',
+  description = 'Combine JPG or PNG images into one PDF. Drag to reorder pages and pick A4, Letter, or a custom size.',
+  shortAnswer,
+  seoSlug,
+}: ImageToPdfProps = {}) {
   const { showToast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
@@ -200,9 +214,11 @@ export function ImageToPdf() {
 
   return (
     <ToolLayout
-      breadcrumbLabel="Image to PDF"
-      title="Image to PDF"
-      description="Combine JPG or PNG images into one PDF. Drag to reorder pages and pick A4, Letter, or a custom size."
+      breadcrumbLabel={breadcrumbLabel}
+      title={title}
+      description={description}
+      shortAnswer={shortAnswer}
+      seoSlug={seoSlug}
     >
       {error && <ErrorMessage message={error} />}
 

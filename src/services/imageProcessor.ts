@@ -270,6 +270,139 @@ export async function convertImageToFormat(
 }
 
 /**
+ * Builds a single-page PDF from an image and iteratively tunes JPEG quality (and resolution
+ * if needed) so the serialized PDF byte size fits at or under `targetMaxKb` KB.
+ * Never falsely reports success if the target cannot be achieved.
+ */
+export async function buildTargetSizePdfFromImage(
+  img: HTMLImageElement,
+  baseFilename: string,
+  targetMaxKb: number,
+  options: {
+    bgColor?: string;
+    maxWidth?: number;
+    canvas?: HTMLCanvasElement;
+  } = {}
+): Promise<{
+  blob: Blob;
+  filename: string;
+  width: number;
+  height: number;
+  mime: string;
+  quality: number;
+  withinTarget: boolean;
+}> {
+  const targetBytes = Math.max(10, targetMaxKb) * 1024;
+  const bgColor = options.bgColor ?? '#ffffff';
+  const baseMaxW =
+    options.maxWidth && options.maxWidth > 0 && img.naturalWidth > options.maxWidth
+      ? options.maxWidth
+      : img.naturalWidth;
+  const safeBase = sanitizeFilename(baseFilename, 'converted');
+
+  const encodePdfAt = async (
+    targetW: number,
+    targetH: number,
+    q: number,
+    targetCanvas: HTMLCanvasElement
+  ): Promise<Blob> => {
+    targetCanvas.width = targetW;
+    targetCanvas.height = targetH;
+    const ctx = targetCanvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D context is unavailable.');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, targetW, targetH);
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    const jpgBlob = await canvasToFormatBlob(targetCanvas, 'jpeg', q);
+    const jpgBytes = await jpgBlob.arrayBuffer();
+    const pdfDoc = await PDFDocument.create();
+    pdfDoc.setCreator(siteConfig.name);
+    pdfDoc.setProducer(siteConfig.name);
+    const embedded = await pdfDoc.embedJpg(jpgBytes);
+    const page = pdfDoc.addPage([targetW, targetH]);
+    page.drawImage(embedded, { x: 0, y: 0, width: targetW, height: targetH });
+    const pdfBytes = await pdfDoc.save({ useObjectStreams: true });
+    return new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+  };
+
+  const scratch = document.createElement('canvas');
+  const scaleFactors = [1, 0.85, 0.72, 0.6, 0.48, 0.38, 0.3, 0.24, 0.18];
+
+  let smallest: { blob: Blob; width: number; height: number; quality: number } | null = null;
+  let bestFit: { blob: Blob; width: number; height: number; quality: number } | null = null;
+
+  for (const factor of scaleFactors) {
+    const scale = (baseMaxW / img.naturalWidth) * factor;
+    const w = clampDim(img.naturalWidth * scale);
+    const h = clampDim(img.naturalHeight * scale);
+    if (factor < 1 && Math.max(w, h) < 120) break;
+
+    let low = 0.08;
+    let high = 0.94;
+    let fitAtScale: { blob: Blob; quality: number } | null = null;
+
+    // Fast floor check before running full binary search at this resolution
+    const minCandidate = await encodePdfAt(w, h, low, scratch);
+    if (!smallest || minCandidate.size < smallest.blob.size) {
+      smallest = { blob: minCandidate, width: w, height: h, quality: low };
+    }
+    if (minCandidate.size > targetBytes) {
+      continue;
+    }
+
+    fitAtScale = { blob: minCandidate, quality: low };
+    for (let step = 0; step < 6; step += 1) {
+      const mid = (low + high) / 2;
+      const candidate = await encodePdfAt(w, h, mid, scratch);
+      if (candidate.size <= targetBytes) {
+        fitAtScale = { blob: candidate, quality: mid };
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+
+    bestFit = {
+      blob: fitAtScale.blob,
+      width: w,
+      height: h,
+      quality: fitAtScale.quality,
+    };
+    break;
+  }
+
+  const chosen = bestFit ?? smallest!;
+  const withinTarget = chosen.blob.size <= targetBytes;
+
+  // Keep preview canvas in sync with the chosen output resolution
+  if (options.canvas) {
+    options.canvas.width = chosen.width;
+    options.canvas.height = chosen.height;
+    const pCtx = options.canvas.getContext('2d');
+    if (pCtx) {
+      pCtx.imageSmoothingEnabled = true;
+      pCtx.imageSmoothingQuality = 'high';
+      pCtx.fillStyle = bgColor;
+      pCtx.fillRect(0, 0, chosen.width, chosen.height);
+      pCtx.drawImage(img, 0, 0, chosen.width, chosen.height);
+    }
+  }
+
+  return {
+    blob: chosen.blob,
+    filename: `${safeBase}-${Math.round(targetMaxKb)}kb.pdf`,
+    width: chosen.width,
+    height: chosen.height,
+    mime: 'application/pdf',
+    quality: chosen.quality,
+    withinTarget,
+  };
+}
+
+/**
  * Draw text or logo watermark with opacity, angle, and 9-grid / tiled positioning.
  */
 export function renderWatermarkedImage(

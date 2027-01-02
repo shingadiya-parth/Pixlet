@@ -12,17 +12,20 @@ import { useToast } from '../components/Toast';
 import { triggerBlobDownload } from '../utils/fileValidation';
 import {
   FORMAT_META,
+  buildTargetSizePdfFromImage,
   convertImageToFormat,
   loadImageElement,
   type UniversalImageFormat,
 } from '../services/imageProcessor';
+import { decodeHeicToBlob, isHeicFile } from '../services/heicDecoder';
 
-const POPULAR_PAIRS: Array<{ pair: string; label: string; toFormat: UniversalImageFormat }> = [
+const POPULAR_PAIRS: Array<{ pair: string; label: string; toFormat: UniversalImageFormat; to?: string }> = [
   { pair: 'jpg-to-png', label: 'JPG → PNG', toFormat: 'png' },
   { pair: 'png-to-jpg', label: 'PNG → JPG', toFormat: 'jpeg' },
+  { pair: 'heic-to-jpg', label: 'HEIC → JPG', toFormat: 'jpeg' },
   { pair: 'webp-to-jpg', label: 'WebP → JPG', toFormat: 'jpeg' },
   { pair: 'jpg-to-webp', label: 'JPG → WebP', toFormat: 'webp' },
-  { pair: 'image-to-pdf', label: 'Image → PDF', toFormat: 'pdf' },
+  { pair: 'image-to-pdf', label: 'Image → PDF', toFormat: 'pdf', to: '/tools/image-to-pdf' },
   { pair: 'svg-to-png', label: 'SVG → PNG', toFormat: 'png' },
 ];
 
@@ -57,8 +60,31 @@ function formatTitleFromPair(pair?: string): { title: string; breadcrumb: string
   return { title: `${from} to ${to} Converter`, breadcrumb: `${from} to ${to}` };
 }
 
-export function SmartConverter() {
-  const { pair } = useParams<{ pair?: string }>();
+export interface SmartConverterProps {
+  defaultPair?: string;
+  defaultTargetFormat?: UniversalImageFormat;
+  defaultTargetPdfKb?: number;
+  title?: string;
+  breadcrumbLabel?: string;
+  description?: string;
+  shortAnswer?: string;
+  seoSlug?: string;
+  heicOnlyHint?: boolean;
+}
+
+export function SmartConverter({
+  defaultPair,
+  defaultTargetFormat,
+  defaultTargetPdfKb = 0,
+  title: propTitle,
+  breadcrumbLabel: propBreadcrumb,
+  description: propDescription,
+  shortAnswer,
+  seoSlug,
+  heicOnlyHint = false,
+}: SmartConverterProps = {}) {
+  const { pair: routePair } = useParams<{ pair?: string }>();
+  const pair = defaultPair ?? routePair;
   const location = useLocation();
   const { showToast } = useToast();
   const initialStateFile = (location.state as { initialFile?: File } | null)?.initialFile;
@@ -67,9 +93,13 @@ export function SmartConverter() {
   const [imageEl, setImageEl] = useState<HTMLImageElement | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isDecodingHeic, setIsDecodingHeic] = useState(false);
 
-  const [targetFormat, setTargetFormat] = useState<UniversalImageFormat>(() => parseTargetFromPair(pair));
+  const [targetFormat, setTargetFormat] = useState<UniversalImageFormat>(
+    () => defaultTargetFormat ?? parseTargetFromPair(pair)
+  );
   const [quality, setQuality] = useState(0.9);
+  const [targetPdfKb, setTargetPdfKb] = useState<number>(defaultTargetPdfKb);
   const [bgColor, setBgColor] = useState('#ffffff');
   const [maxWidth, setMaxWidth] = useState(0);
   const [advancedOpen, setAdvancedOpen] = useState(false);
@@ -82,6 +112,8 @@ export function SmartConverter() {
     height: number;
     filename: string;
     mime: string;
+    quality?: number;
+    withinTarget?: boolean;
   } | null>(null);
   const [isEncoding, setIsEncoding] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -91,8 +123,8 @@ export function SmartConverter() {
   const hydratedRef = useRef(false);
 
   useEffect(() => {
-    setTargetFormat(parseTargetFromPair(pair));
-  }, [pair]);
+    setTargetFormat(defaultTargetFormat ?? parseTargetFromPair(pair));
+  }, [defaultTargetFormat, pair]);
 
   useEffect(() => {
     return () => {
@@ -115,7 +147,26 @@ export function SmartConverter() {
       return;
     }
 
-    const nextUrl = URL.createObjectURL(chosen);
+    let sourceBlob: Blob = chosen;
+    const isHeic = await isHeicFile(chosen);
+    if (isHeic) {
+      setIsDecodingHeic(true);
+      try {
+        sourceBlob = await decodeHeicToBlob(chosen, 'image/jpeg', 0.94);
+      } catch (err) {
+        setIsDecodingHeic(false);
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Could not decode this HEIC/HEIF file in your browser.'
+        );
+        return;
+      } finally {
+        setIsDecodingHeic(false);
+      }
+    }
+
+    const nextUrl = URL.createObjectURL(sourceBlob);
     try {
       const loaded = await loadImageElement(nextUrl);
       setSourceUrl((prev) => {
@@ -128,7 +179,7 @@ export function SmartConverter() {
       setCompareOpen(false);
     } catch {
       URL.revokeObjectURL(nextUrl);
-      setError('Your browser could not decode this file format. Try JPG, PNG, WebP, SVG, or AVIF.');
+      setError('Your browser could not decode this file format. Try JPG, PNG, WebP, SVG, AVIF, or HEIC.');
     }
   }, []);
 
@@ -147,29 +198,56 @@ export function SmartConverter() {
       setIsEncoding(true);
       setError(null);
       try {
-        const converted = await convertImageToFormat(imageEl, file.name, targetFormat, {
-          quality,
-          bgColor,
-          maxWidth,
-          canvas: canvasRef.current ?? undefined,
-        });
-        const url = URL.createObjectURL(converted.blob);
-        if (runId !== encodeIdRef.current) {
-          URL.revokeObjectURL(url);
-          return;
+        if (targetFormat === 'pdf' && targetPdfKb > 0) {
+          const pdfOut = await buildTargetSizePdfFromImage(imageEl, file.name, targetPdfKb, {
+            bgColor,
+            maxWidth,
+            canvas: canvasRef.current ?? undefined,
+          });
+          const url = URL.createObjectURL(pdfOut.blob);
+          if (runId !== encodeIdRef.current) {
+            URL.revokeObjectURL(url);
+            return;
+          }
+          setResult((prev) => {
+            if (prev?.url) URL.revokeObjectURL(prev.url);
+            return {
+              blob: pdfOut.blob,
+              url,
+              bytes: pdfOut.blob.size,
+              width: pdfOut.width,
+              height: pdfOut.height,
+              filename: pdfOut.filename,
+              mime: pdfOut.mime,
+              quality: pdfOut.quality,
+              withinTarget: pdfOut.withinTarget,
+            };
+          });
+        } else {
+          const converted = await convertImageToFormat(imageEl, file.name, targetFormat, {
+            quality,
+            bgColor,
+            maxWidth,
+            canvas: canvasRef.current ?? undefined,
+          });
+          const url = URL.createObjectURL(converted.blob);
+          if (runId !== encodeIdRef.current) {
+            URL.revokeObjectURL(url);
+            return;
+          }
+          setResult((prev) => {
+            if (prev?.url) URL.revokeObjectURL(prev.url);
+            return {
+              blob: converted.blob,
+              url,
+              bytes: converted.blob.size,
+              width: converted.width,
+              height: converted.height,
+              filename: converted.filename,
+              mime: converted.mime,
+            };
+          });
         }
-        setResult((prev) => {
-          if (prev?.url) URL.revokeObjectURL(prev.url);
-          return {
-            blob: converted.blob,
-            url,
-            bytes: converted.blob.size,
-            width: converted.width,
-            height: converted.height,
-            filename: converted.filename,
-            mime: converted.mime,
-          };
-        });
       } catch (err) {
         if (runId === encodeIdRef.current) {
           setError(err instanceof Error ? err.message : 'Conversion failed.');
@@ -182,16 +260,23 @@ export function SmartConverter() {
     }, 140);
 
     return () => window.clearTimeout(timer);
-  }, [imageEl, file, targetFormat, quality, bgColor, maxWidth]);
+  }, [imageEl, file, targetFormat, quality, bgColor, maxWidth, targetPdfKb]);
 
-  const { title, breadcrumb } = formatTitleFromPair(pair);
+  const parsedHeader = formatTitleFromPair(pair);
+  const title = propTitle ?? parsedHeader.title;
+  const breadcrumb = propBreadcrumb ?? parsedHeader.breadcrumb;
+  const description =
+    propDescription ??
+    'Convert JPG, PNG, WebP, HEIC, SVG, and PDF files instantaneously inside your browser.';
   const canCompare = Boolean(sourceUrl && result?.url && targetFormat !== 'pdf');
 
   return (
     <ToolLayout
       breadcrumbLabel={breadcrumb}
       title={title}
-      description="Convert JPG, PNG, WebP, SVG, and PDF files instantaneously inside your browser."
+      description={description}
+      shortAnswer={shortAnswer}
+      seoSlug={seoSlug}
     >
       {/* Smart route quick-pair switcher */}
       <div className="flex flex-wrap items-center gap-1.5">
@@ -200,7 +285,7 @@ export function SmartConverter() {
           return (
             <Link
               key={item.pair}
-              to={`/convert/${item.pair}`}
+              to={item.to ?? `/convert/${item.pair}`}
               className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 active
                   ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
@@ -215,12 +300,35 @@ export function SmartConverter() {
 
       {error && <ErrorMessage message={error} />}
 
-      {!imageEl ? (
+      {isDecodingHeic ? (
+        <div className="raybeans-card p-6">
+          <ProcessingCard
+            kind="photo"
+            label="Decoding HEIC photo in your browser…"
+            progress={50}
+            detail="First run loads the local HEIC decoder — files stay on your device."
+          />
+        </div>
+      ) : !imageEl ? (
         <div className="space-y-3">
           <UploadBox
-            accept="image/*,.jpg,.jpeg,.png,.webp,.svg,.avif,.gif,.bmp"
-            label={`Drop an image to convert to ${FORMAT_META[targetFormat].label}`}
-            helperText="Supports JPG, PNG, WebP, SVG, AVIF, and more up to 25 MB."
+            accept={
+              heicOnlyHint
+                ? '.heic,.heif,image/heic,image/heif,image/*'
+                : 'image/*,.jpg,.jpeg,.png,.webp,.svg,.avif,.heic,.heif,.gif,.bmp'
+            }
+            label={
+              heicOnlyHint
+                ? 'Drop a HEIC or HEIF photo to convert to JPG'
+                : targetFormat === 'pdf' && targetPdfKb > 0
+                ? `Drop a JPG or PNG image to make a PDF under ${targetPdfKb} KB`
+                : `Drop an image to convert to ${FORMAT_META[targetFormat].label}`
+            }
+            helperText={
+              heicOnlyHint
+                ? 'Supports iPhone HEIC and HEIF photos up to 25 MB, decoded privately in your browser.'
+                : 'Supports JPG, PNG, WebP, HEIC, SVG, AVIF, and more up to 25 MB.'
+            }
             onFilesSelected={handleFilesSelected}
             heroVariant
           />
@@ -303,6 +411,27 @@ export function SmartConverter() {
                 />
               </div>
 
+              {targetFormat === 'pdf' && defaultTargetPdfKb > 0 && (
+                <div>
+                  <label
+                    htmlFor="converter-target-pdf-kb"
+                    className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                  >
+                    Target PDF Max KB
+                  </label>
+                  <input
+                    id="converter-target-pdf-kb"
+                    type="number"
+                    min={10}
+                    max={5000}
+                    step={5}
+                    value={targetPdfKb}
+                    onChange={(e) => setTargetPdfKb(Math.max(10, Number(e.target.value) || 100))}
+                    className="h-10 w-full rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 font-mono-spec text-sm text-[var(--color-text)]"
+                  />
+                </div>
+              )}
+
               {FORMAT_META[targetFormat].supportsQuality && (
                 <div>
                   <div className="flex justify-between text-xs font-semibold mb-1.5">
@@ -377,8 +506,12 @@ export function SmartConverter() {
                     <OutputResultCard
                       compact
                       isUpdating={isEncoding}
-                      tone="success"
-                      heading="Converted & Ready"
+                      tone={result.withinTarget === false ? 'warning' : 'success'}
+                      heading={
+                        result.withinTarget === false
+                          ? 'Above target KB'
+                          : 'Converted & Ready'
+                      }
                       filename={result.filename}
                       kind={targetFormat === 'pdf' ? 'pdf' : 'image'}
                       thumbnailUrl={targetFormat === 'pdf' ? undefined : result.url}
@@ -391,9 +524,16 @@ export function SmartConverter() {
                           ? 'Lossless PNG'
                           : targetFormat === 'svg'
                           ? 'Embedded SVG wrapper'
+                          : targetFormat === 'pdf' && targetPdfKb > 0
+                          ? `Target ≤ ${targetPdfKb} KB · JPG ${Math.round((result.quality ?? quality) * 100)}%`
                           : targetFormat === 'pdf'
                           ? 'Single-page PDF'
                           : `${FORMAT_META[targetFormat].label} ${Math.round(quality * 100)}%`
+                      }
+                      warningText={
+                        result.withinTarget === false
+                          ? `Smallest PDF produced is ${Math.ceil(result.bytes / 1024)} KB, above your ${targetPdfKb} KB target. Try a simpler crop or lower Max Width.`
+                          : undefined
                       }
                       compareLabel="Compare"
                       onCompare={canCompare ? () => setCompareOpen(true) : undefined}

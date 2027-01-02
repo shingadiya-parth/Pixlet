@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Home } from '../pages/Home';
 import { AgeCalculator } from '../pages/AgeCalculator';
+import { PhotoResizer } from '../pages/PhotoResizer';
 import { SearchProvider } from '../context/SearchContext';
 import { TOOL_LIST } from '../data/tools';
 import { cmToPx, pxToCm } from '../services/imageProcessor';
@@ -25,7 +26,7 @@ describe('Raybeans SaaS Home directory', () => {
 
     // Informative hero split with CTAs and studio artwork (no upload dropzone on /)
     expect(
-      screen.getByRole('heading', { level: 1, name: /All-in-one image, AI & brand studio/i })
+      screen.getByRole('heading', { level: 1, name: /Free Image and PDF Tools/i })
     ).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Explore All Tools' })).toBeTruthy();
     expect(screen.getAllByRole('link', { name: 'Open Converter' }).length).toBeGreaterThanOrEqual(1);
@@ -132,5 +133,58 @@ describe('Per-route SEO metadata & dynamic /convert/:pair JSON-LD', () => {
     expect(screen.getByText('Helpful tips')).toBeTruthy();
     expect(screen.getByText('More tools you may need')).toBeTruthy();
     expect(screen.getByText('Frequently asked questions')).toBeTruthy();
+
+    const homeMeta = getRouteMeta('/');
+    expect(homeMeta.title).toBe('Free Image & PDF Tools: Compress, Resize, JPG to PDF | Raybeans');
+    expect(homeMeta.description).toBe(
+      'Compress and resize photos, turn JPG into PDF, and merge or split PDFs free in your browser.'
+    );
+    expect(homeMeta.h1).toBe('Free Image and PDF Tools');
+
+    const imgToPdfMeta = getRouteMeta('/tools/image-to-pdf');
+    expect(imgToPdfMeta.title).toBe('JPG to PDF: Combine Images into One PDF Free | Raybeans');
+    expect(imgToPdfMeta.faqs?.length).toBe(4);
+    expect(imgToPdfMeta.faqs?.some((f) => /phone/i.test(f.q))).toBe(true);
+    expect(imgToPdfMeta.faqs?.some((f) => /uploaded/i.test(f.q))).toBe(true);
+    expect(imgToPdfMeta.faqs?.some((f) => /page size/i.test(f.q))).toBe(true);
+    expect(imgToPdfMeta.faqs?.some((f) => /quality/i.test(f.q))).toBe(true);
+
+    const legacyImgToPdfMeta = getRouteMeta('/convert/image-to-pdf') as { redirectOnly?: boolean };
+    expect(legacyImgToPdfMeta.redirectOnly).toBe(true);
+
+    const resize20Meta = getRouteMeta('/tools/resize-image-to-20kb');
+    expect(resize20Meta.title).toBe('Resize Image to 20KB Online Free | Raybeans');
+    expect(resize20Meta.h1).toBe('Resize Image to 20KB');
+    expect(resize20Meta.description.length).toBeGreaterThanOrEqual(120);
+    expect(resize20Meta.description.length).toBeLessThanOrEqual(155);
+    expect(resize20Meta.description.toLowerCase()).toContain('compress image to 20kb');
+    expect(resize20Meta.description.toLowerCase()).toContain('compress jpeg to 20kb');
+    expect(resize20Meta.steps?.length).toBe(3);
+    expect(resize20Meta.faqs?.length).toBe(4);
+  });
+
+  it('renders /tools/resize-image-to-20kb with 20 KB preset and links to it from Photo Resizer', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/tools/photo-resizer']}>
+        <PhotoResizer quickLink={{ to: '/tools/resize-image-to-20kb', label: 'Resize image to 20KB →' }} />
+      </MemoryRouter>
+    );
+    const links = screen.getAllByRole('link', { name: /Resize image to 20KB/i });
+    expect(links.length).toBeGreaterThanOrEqual(1);
+    expect(links[0].getAttribute('href')).toBe('/tools/resize-image-to-20kb');
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/tools/resize-image-to-20kb']}>
+        <PhotoResizer
+          defaultMaxKb="20"
+          title="Resize Image to 20KB"
+          breadcrumbLabel="Resize Image to 20KB"
+          description="Resize and compress image to 20KB free in your browser — adjust pixels, crop, and download a verified JPG."
+        />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Resize Image to 20KB' })).toBeTruthy();
+    expect(screen.getByText('How to use Resize Image to 20KB')).toBeTruthy();
   });
 });
