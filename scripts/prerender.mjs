@@ -12,7 +12,21 @@ if (!fs.existsSync(templatePath)) {
   process.exit(1);
 }
 
-const template = fs.readFileSync(templatePath, 'utf8');
+let template = fs.readFileSync(templatePath, 'utf8');
+
+// Inline the main Vite CSS bundle (~13 KiB gzipped) into <head> so there are zero
+// render-blocking external stylesheets during initial mobile paint and React hydration.
+const cssLinkRe = /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/;
+const cssMatch = template.match(cssLinkRe);
+if (cssMatch) {
+  const cssRelPath = cssMatch[1].replace(/^\//, '');
+  const cssAbsPath = path.join(distDir, cssRelPath);
+  if (fs.existsSync(cssAbsPath)) {
+    const cssText = fs.readFileSync(cssAbsPath, 'utf8').replace(/<\/style/gi, '<\\/style');
+    template = template.replace(cssMatch[0], () => `<style id="rb-app-css">${cssText}</style>`);
+    console.log(`Inlined ${cssMatch[1]} (${(Buffer.byteLength(cssText, 'utf8') / 1024).toFixed(1)} KiB raw) into HTML <head>.`);
+  }
+}
 const rawSeoRoutes = JSON.parse(fs.readFileSync(seoJsonPath, 'utf8'));
 const SITE_URL = 'https://raybeans.co.in';
 const TODAY = new Date().toISOString().slice(0, 10);
