@@ -1,11 +1,23 @@
-import { PDFDocument, PageSizes } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+// Heavy PDF libraries are loaded dynamically only when a PDF tool action runs.
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+async function loadPdfLib() {
+  return import('pdf-lib');
+}
+async function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([lib, workerMod]) => {
+      lib.GlobalWorkerOptions.workerSrc = workerMod.default;
+      return lib;
+    });
+  }
+  return pdfjsPromise;
+}
 import { siteConfig } from '../config/site';
 import { sanitizeFilename } from './fileValidation';
 
-// Configure local bundled worker — zero external CDN dependency
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
 
 export interface PdfImageItem {
   id: string;
@@ -38,7 +50,7 @@ export interface GeneratedPdfResult {
 
 const MM_TO_PT = 72 / 25.4;
 
-function resolvePagePoints(opts: ImageToPdfOptions): [number, number] {
+function resolvePagePoints(opts: ImageToPdfOptions, PageSizes: typeof import('pdf-lib').PageSizes): [number, number] {
   let base: [number, number];
   if (opts.pageSize === 'letter') {
     base = [PageSizes.Letter[0], PageSizes.Letter[1]];
@@ -78,11 +90,12 @@ export async function buildPdfFromImages(
     throw new Error('Add at least one image before creating a PDF.');
   }
 
+  const { PDFDocument, PageSizes } = await loadPdfLib();
   const pdfDoc = await PDFDocument.create();
   pdfDoc.setCreator(siteConfig.name);
   pdfDoc.setProducer(siteConfig.name);
 
-  const [pageW, pageH] = resolvePagePoints(opts);
+  const [pageW, pageH] = resolvePagePoints(opts, PageSizes);
   const marginPt = Math.max(0, Math.min(50, opts.marginMm)) * MM_TO_PT;
   const usableW = Math.max(20, pageW - marginPt * 2);
   const usableH = Math.max(20, pageH - marginPt * 2);
@@ -146,6 +159,7 @@ export async function inspectPdfFile(file: File): Promise<PdfInspection> {
   const buffer = await file.arrayBuffer();
   const data = new Uint8Array(buffer);
 
+  const pdfjsLib = await loadPdfJs();
   const loadingTask = pdfjsLib.getDocument({ data });
   const doc = await loadingTask.promise;
   try {
@@ -190,6 +204,7 @@ export async function compressPdfFile(
 ): Promise<CompressedPdfResult> {
   const originalBuffer = await file.arrayBuffer();
   const originalBytes = file.size;
+  const { PDFDocument } = await loadPdfLib();
 
   if (opts.mode === 'rewrite') {
     const srcDoc = await PDFDocument.load(new Uint8Array(originalBuffer), { ignoreEncryption: false });
@@ -211,6 +226,7 @@ export async function compressPdfFile(
     };
   }
 
+  const pdfjsLib = await loadPdfJs();
   const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(originalBuffer) });
   const pdfJsDoc = await loadingTask.promise;
 
@@ -301,6 +317,7 @@ export async function mergePdfFiles(
     throw new Error('Add at least two PDF files to merge.');
   }
 
+  const { PDFDocument } = await loadPdfLib();
   const mergedPdf = await PDFDocument.create();
   mergedPdf.setCreator(siteConfig.name);
   mergedPdf.setProducer(siteConfig.name);
@@ -398,6 +415,7 @@ export async function splitPdfFile(
     throw new Error('Select at least one page to extract.');
   }
   const buffer = await file.arrayBuffer();
+  const { PDFDocument } = await loadPdfLib();
   const srcPdf = await PDFDocument.load(new Uint8Array(buffer), { ignoreEncryption: false });
   const outPdf = await PDFDocument.create();
   outPdf.setCreator(siteConfig.name);

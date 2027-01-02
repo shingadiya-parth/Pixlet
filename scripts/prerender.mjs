@@ -162,10 +162,24 @@ for (const route of routes) {
           .join('')}</ul>`
       : '';
 
-  // Static HTML follows exact template order: H1 -> short answer -> steps -> FAQs -> related links
-  const staticContent = `<main style="max-width:780px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${escapeHtml(
-    route.h1
-  )}</h1><p>${escapeHtml(route.shortAnswer || route.summary || route.description)}</p>${stepsHtml}${faqHtml}${relatedHtml}<nav style="margin-top:24px;font-size:14px"><a href="/">Raybeans Home</a> · ${allToolLinksHtml}</nav></main>`;
+  const ssrHeader = `<header class="rb-ssr-header"><div class="rb-ssr-header-in"><a href="/" class="rb-ssr-brand"><img src="/favicon.svg" alt="" width="28" height="28" style="border-radius:8px" aria-hidden="true" /><span>Raybeans</span></a><nav class="rb-ssr-nav-links" aria-label="Primary"><a href="/#tools">Tools</a><a href="/convert/jpg-to-png">Converter</a><a href="/tools/image-to-pdf">PDF Tools</a><a href="/tools/logo-finder">Logos</a></nav></div></header>`;
+  const toolRoutesForGrid = routes.filter((r) => r.path.startsWith('/tools/') || r.path.startsWith('/convert/'));
+  let staticContent;
+  if (route.path === '/') {
+    const cardsHtml = toolRoutesForGrid
+      .slice(0, 12)
+      .map(
+        (r) =>
+          `<a href="${escapeHtml(r.path)}" class="rb-ssr-card"><strong>${escapeHtml(r.breadcrumbLabel)}</strong><span>${escapeHtml((r.summary || r.description || '').slice(0, 78))}</span></a>`
+      )
+      .join('');
+    staticContent = `${ssrHeader}<main class="rb-ssr-wrap"><section><h1 class="rb-ssr-h1">${escapeHtml(route.h1)}</h1><p class="rb-ssr-lead">Raybeans brings together fast image conversion, exact KB compression, resizing, watermarking, batch ZIP exports, client-side AI editing, PDF utilities, and customizable SVG logos — with every file processed locally on your device.</p><div class="rb-ssr-cta"><a href="#tools" class="rb-ssr-btn-p">Explore All Tools →</a><a href="/convert/jpg-to-png" class="rb-ssr-btn-s">Open Converter</a></div><p class="rb-ssr-trust">Free to use · No sign-up required · Files stay on your device</p></section><section id="tools"><h2 class="rb-ssr-h2">Choose a tool to open its workspace</h2><p class="rb-ssr-sub">Every tool has its own dedicated page with an instant uploader, simple controls, before/after comparison, and full guide.</p><div class="rb-ssr-grid">${cardsHtml}</div></section><nav class="rb-ssr-nav" aria-label="All tools"><a href="/">Raybeans Home</a>${toolRoutesForGrid.map((r) => `<a href="${escapeHtml(r.path)}">${escapeHtml(r.breadcrumbLabel)}</a>`).join('')}</nav></main>`;
+  } else {
+    // Static HTML follows exact template order: H1 -> short answer -> steps -> FAQs -> related links
+    staticContent = `${ssrHeader}<main class="rb-ssr-doc"><h1 class="rb-ssr-h1" style="font-size:32px">${escapeHtml(
+      route.h1
+    )}</h1><p class="rb-ssr-lead" style="margin-top:14px">${escapeHtml(route.shortAnswer || route.summary || route.description)}</p>${stepsHtml}${faqHtml}${relatedHtml}<nav class="rb-ssr-nav" aria-label="All tools"><a href="/">Raybeans Home</a>${toolRoutesForGrid.map((r) => `<a href="${escapeHtml(r.path)}">${escapeHtml(r.breadcrumbLabel)}</a>`).join('')}</nav></main>`;
+  }
 
   html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
 

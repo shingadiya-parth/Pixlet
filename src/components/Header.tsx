@@ -11,7 +11,7 @@ import {
 } from '@tabler/icons-react';
 import { siteConfig } from '../config/site';
 import { TOOL_LIST } from '../data/tools';
-import { BRAND_ICONS } from '../data/brandIcons';
+import type { BrandIconItem } from '../data/brandIcons';
 import { useGlobalSearch } from '../context/SearchContext';
 import { useTheme } from '../hooks/useTheme';
 
@@ -51,6 +51,7 @@ export function Header() {
 
   const [catOpen, setCatOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [brandIcons, setBrandIcons] = useState<BrandIconItem[] | null>(null);
 
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -131,6 +132,16 @@ export function Header() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drawerOpen]);
 
+  // Lazy-load the 46-icon library only when search is actively used
+  useEffect(() => {
+    if (brandIcons || (!searchFocused && !drawerOpen && !globalQuery.trim())) return;
+    let active = true;
+    import('../data/brandIcons').then((mod) => {
+      if (active) setBrandIcons(mod.BRAND_ICONS);
+    });
+    return () => { active = false; };
+  }, [brandIcons, searchFocused, drawerOpen, globalQuery]);
+
   const autocompleteResults = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
     if (!q) return { tools: [], icons: [] };
@@ -141,14 +152,14 @@ export function Header() {
         tool.description.toLowerCase().includes(q) ||
         tool.keywords.toLowerCase().includes(q)
     ).slice(0, 6);
-    const icons = BRAND_ICONS.filter(
+    const icons = (brandIcons ?? []).filter(
       (icon) =>
         icon.name.toLowerCase().includes(q) ||
         icon.keywords.toLowerCase().includes(q) ||
         icon.category.toLowerCase().includes(q)
     ).slice(0, 4);
     return { tools, icons };
-  }, [globalQuery]);
+  }, [globalQuery, brandIcons]);
 
   const showDropdown =
     searchFocused &&
@@ -526,7 +537,7 @@ export function Header() {
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search tools, formats, or SVG logos…"
                 aria-label="Search tools or logos"
-                className="h-10 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] pl-10 pr-9 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-secondary)]/80 focus:border-[var(--color-primary)] focus:bg-[var(--color-surface)] focus:outline-none transition-colors"
+                className="h-10 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] pl-10 pr-9 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-secondary)] focus:border-[var(--color-primary)] focus:bg-[var(--color-surface)] focus:outline-none transition-colors"
               />
               {globalQuery && (
                 <button

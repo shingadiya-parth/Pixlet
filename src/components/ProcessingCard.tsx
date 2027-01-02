@@ -28,7 +28,7 @@ export function ProcessingCard({
       ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300'
       : kind === 'signature'
       ? 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300'
-      : 'bg-cyan-50 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-300';
+      : 'bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300';
 
   const barEl = (heightClass: string, textClass: string) => (
     <div className={`relative ${heightClass} w-full overflow-hidden rounded-full bg-[var(--color-surface-muted)] border border-[var(--color-border)]`}>

@@ -1,5 +1,3 @@
-import JSZip from 'jszip';
-import { PDFDocument } from 'pdf-lib';
 import { siteConfig } from '../config/site';
 import { sanitizeFilename } from '../utils/fileValidation';
 import {
@@ -244,6 +242,7 @@ export async function convertImageToFormat(
   if (targetFormat === 'pdf') {
     const jpegBlob = await canvasToFormatBlob(canvas, 'jpeg', quality);
     const jpegBytes = await jpegBlob.arrayBuffer();
+    const { PDFDocument } = await import('pdf-lib');
     const pdfDoc = await PDFDocument.create();
     const embedded = await pdfDoc.embedJpg(jpegBytes);
     const page = pdfDoc.addPage([width, height]);
@@ -318,6 +317,7 @@ export async function buildTargetSizePdfFromImage(
 
     const jpgBlob = await canvasToFormatBlob(targetCanvas, 'jpeg', q);
     const jpgBytes = await jpgBlob.arrayBuffer();
+    const { PDFDocument } = await import('pdf-lib');
     const pdfDoc = await PDFDocument.create();
     pdfDoc.setCreator(siteConfig.name);
     pdfDoc.setProducer(siteConfig.name);
@@ -778,6 +778,7 @@ export async function processBatchImagesToZip(
   onProgress?: (done: number, total: number, currentName: string) => void
 ): Promise<{ zipBlob: Blob; results: BatchItemResult[]; totalOriginal: number; totalOutput: number }> {
   const batch = files.slice(0, 10);
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const results: BatchItemResult[] = [];
   const canvas = document.createElement('canvas');

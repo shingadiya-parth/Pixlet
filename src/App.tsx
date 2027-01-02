@@ -7,7 +7,7 @@ import { ToastProvider } from './components/Toast';
 import { SearchProvider } from './context/SearchContext';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 import { Home } from './pages/Home';
-import { SEO_TOOLS } from './data/seoTools';
+import { SEO_TOOL_SLUGS } from './data/seoToolSlugs';
 
 const SeoToolPage = lazy(() =>
   import('./components/SeoToolPage').then((m) => ({ default: m.SeoToolPage }))
@@ -117,11 +117,11 @@ export default function App() {
                     <Route path="/" element={<Home />} />
 
                     {/* Programmatic SEO tool pages (single reusable template driven by src/data/seoTools.ts) */}
-                    {SEO_TOOLS.map((tool) => (
+                    {SEO_TOOL_SLUGS.map((slug) => (
                       <Route
-                        key={tool.slug}
-                        path={tool.slug}
-                        element={<SeoToolPage slug={tool.slug} />}
+                        key={slug}
+                        path={slug}
+                        element={<SeoToolPage slug={slug} />}
                       />
                     ))}
 

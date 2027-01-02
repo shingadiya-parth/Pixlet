@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { SEO_TOOLS } from '../data/seoTools';
+import { SEO_TOOL_SLUGS } from '../data/seoToolSlugs';
 import { SeoToolPage } from '../components/SeoToolPage';
 import { buildJsonLdGraph, getRouteMeta } from '../utils/seo';
 

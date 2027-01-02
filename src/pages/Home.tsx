@@ -15,7 +15,7 @@ import {
 } from '@tabler/icons-react';
 import { DIMENSION_PRESETS } from '../data/presets';
 import { TOOL_CATEGORIES, TOOL_LIST, type ToolCategory } from '../data/tools';
-import { BRAND_ICONS } from '../data/brandIcons';
+import { BRAND_ICONS_PREVIEW } from '../data/brandIconsPreview';
 import type { DimensionPreset } from '../types';
 import { useGlobalSearch } from '../context/SearchContext';
 import { ADS_ENABLED } from '../config/site';
@@ -39,7 +39,7 @@ const VALUE_PILLARS = [
       'Remove backgrounds, upscale photos 2× to 4×, extract text with OCR, or process up to 10 images into a single .ZIP file.',
     Icon: IconSparkles,
     iconBg: 'bg-cyan-50 dark:bg-cyan-500/15',
-    iconColor: 'text-cyan-600 dark:text-cyan-300',
+    iconColor: 'text-cyan-700 dark:text-cyan-300',
     to: '/tools/background-remover',
     cta: 'Explore AI Tools',
   },
@@ -49,7 +49,7 @@ const VALUE_PILLARS = [
       'Everything executes inside your own browser using HTML5 Canvas, JSZip, pdf-lib, and WebAssembly — files stay on your device.',
     Icon: IconShieldCheck,
     iconBg: 'bg-emerald-50 dark:bg-emerald-500/15',
-    iconColor: 'text-emerald-600 dark:text-emerald-300',
+    iconColor: 'text-emerald-700 dark:text-emerald-300',
     to: '/privacy-policy',
     cta: 'Read Privacy Promise',
   },
@@ -155,7 +155,7 @@ export function Home() {
     });
   }, [category, globalQuery]);
 
-  const previewLogos = useMemo(() => BRAND_ICONS.slice(0, 8), []);
+  const previewLogos = BRAND_ICONS_PREVIEW;
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-10 space-y-14">
@@ -294,7 +294,7 @@ export function Home() {
                       {shortLabel}
                     </span>
                     {isAi && (
-                      <span className="shrink-0 text-[11px] font-bold text-[#06B6D4]">
+                      <span className="shrink-0 text-[11px] font-bold text-[#0E7490] dark:text-[#22D3EE]">
                         AI
                       </span>
                     )}
